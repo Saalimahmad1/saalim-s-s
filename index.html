@@ -1,66 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAALIM S</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f0f5ff;
-      color: #172554;
-    }
-    header {
-      background: #123b8a;
-      color: white;
-      padding: 22px;
-      text-align: center;
-    }
-    header h1 { margin: 0; font-size: 34px; }
-    header p { margin-bottom: 0; }
-    main {
-      max-width: 600px;
-      margin: 30px auto;
-      padding: 18px;
-    }
-    .welcome {
-      background: white;
-      padding: 28px 18px;
-      border-radius: 18px;
-      text-align: center;
-      box-shadow: 0 4px 15px #0001;
-    }
-    button {
-      background: #1756c2;
-      color: white;
-      border: 0;
-      padding: 14px 25px;
-      border-radius: 10px;
-      font-size: 16px;
-      margin-top: 15px;
-    }
-    footer { text-align: center; padding: 25px; color: #64748b; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAALIM S</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f0f5ff;color:#172554}
+header{background:#1746a2;color:white;padding:18px;text-align:center}
+header h1{margin:0;font-size:30px}
+nav{display:flex;justify-content:space-around;background:white;padding:14px;position:sticky;top:0;box-shadow:0 2px 8px #0001}
+nav a{text-decoration:none;color:#1746a2;font-weight:bold}
+main{max-width:600px;margin:20px auto;padding:12px}
+.card{background:white;padding:20px;border-radius:16px;margin-bottom:16px;box-shadow:0 3px 12px #0001}
+h2{color:#1746a2}
+button{background:#1746a2;color:white;border:0;padding:12px 20px;border-radius:10px;font-size:15px;cursor:pointer}
+input,textarea{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;margin:8px 0;font-size:15px}
+.post{border-top:1px solid #ddd;padding-top:12px;margin-top:12px}
+footer{text-align:center;padding:25px;color:#64748b}
+</style>
 </head>
 <body>
-  <header>
-    <h1>SAALIM S</h1>
-    <p>Connect • Learn • Create • Share</p>
-  </header>
+<header>
+<h1>SAALIM S</h1>
+<p>Connect • Learn • Create • Share</p>
+</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#create">Create</a>
+<a href="#about">About</a>
+</nav>
+<main>
+<section class="card" id="home">
+<h2>Welcome to SAALIM S!</h2>
+<p>Connect with people. Learn new things. Share your ideas.</p>
+<p>Afaan Oromoo • Amharic • English</p>
+</section>
 
-  <main>
-    <section class="welcome">
-      <h2>Welcome to SAALIM S!</h2>
-      <p>Tokkoon tokkoon namaa addunyaa waliin wal qunnamsiisa.</p>
-      <p>Connect with people. Learn new things. Share your ideas.</p>
-      <button onclick="alert('Welcome to SAALIM S!')">
-        Get Started
-      </button>
-    </section>
-  </main>
+<section class="card" id="create">
+<h2>Create a Post</h2>
+<textarea id="message" placeholder="What would you like to share?"></textarea>
+<button onclick="addPost()">Share Post</button>
+</section>
 
-  <footer>© 2026 SAALIM S</footer>
+<section class="card">
+<h2>Community Posts</h2>
+<div id="posts">
+<p>Welcome to the SAALIM S community!</p>
+</div>
+</section>
+
+<section class="card" id="about">
+<h2>About SAALIM S</h2>
+<p>A place to connect, learn, create and share ideas.</p>
+</section>
+</main>
+<footer>© 2026 SAALIM S</footer>
+
+<script>
+function addPost(){
+ const box=document.getElementById("message");
+ const value=box.value.trim();
+ if(!value){alert("Please write something first!");return;}
+ const post=document.createElement("div");
+ post.className="post";
+ post.textContent=value;
+ document.getElementById("posts").prepend(post);
+ box.value="";
+}
+</script>
 </body>
-  </html>
+</html>
