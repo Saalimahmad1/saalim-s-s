@@ -278,7 +278,113 @@ document.getElementById("shareBtn").addEventListener("click", () => {
  box.value = "";
 });
 
-</script>
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ addDoc,
+ query,
+ orderBy,
+ onSnapshot,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyB8HzmZMAkgDjvI5sF6lLrczh2H5KkP2Hk",
+ authDomain: "saalim-s.firebaseapp.com",
+ projectId: "saalim-s",
+ storageBucket: "saalim-s.firebasestorage.app",
+ messagingSenderId: "518543309456",
+ appId: "1:518543309456:web:00826032be894d9043b615",
+ measurementId: "G-Z0965J31S9"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const messageBox = document.getElementById("message");
+const postsBox = document.getElementById("posts");
+const shareBtn = document.getElementById("shareBtn");
+
+let currentUser = null;
+
+onAuthStateChanged(auth, user => {
+ currentUser = user;
+ shareBtn.disabled = !user;
+ shareBtn.textContent = user ? "Share Post" : "Login to Share";
+});
+
+shareBtn.addEventListener("click", async () => {
+ if (!currentUser) {
+  alert("Please login first!");
+  return;
+ }
+
+ const value = messageBox.value.trim();
+
+ if (!value) {
+  alert("Write something first!");
+  return;
+ }
+
+ shareBtn.disabled = true;
+
+ try {
+  await addDoc(collection(db, "posts"), {
+   text: value,
+   uid: currentUser.uid,
+   email: currentUser.email,
+   createdAt: serverTimestamp()
+  });
+
+  messageBox.value = "";
+ } catch(error) {
+  alert("Post failed: " + error.message);
+ } finally {
+  shareBtn.disabled = !currentUser;
+ }
+});
+
+const postsQuery = query(
+ collection(db, "posts"),
+ orderBy("createdAt", "desc")
+);
+
+onSnapshot(postsQuery, snapshot => {
+ postsBox.replaceChildren();
+
+ if(snapshot.empty) {
+  postsBox.textContent = "No posts yet. Be the first to share!";
+  return;
+ }
+
+ snapshot.forEach(doc => {
+  const data = doc.data();
+
+  const post = document.createElement("div");
+  post.className = "post";
+
+  const author = document.createElement("strong");
+  author.textContent = data.email || "SAALIM S Member";
+
+  const content = document.createElement("p");
+  content.textContent = data.text || "";
+
+  post.append(author, content);
+  postsBox.append(post);
+ });
+}, error => {
+ postsBox.textContent = "Could not load posts: " + error.message;
+});
+
 
 </body>
 </html>
