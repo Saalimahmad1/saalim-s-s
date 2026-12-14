@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1746a2">
 <title>SAALIM S</title>
 
 <style>
@@ -17,30 +18,32 @@ body{
 header{
  background:#1746a2;
  color:white;
- padding:22px;
+ padding:25px 15px;
  text-align:center;
 }
-header h1{margin:0;font-size:32px}
+header h1{margin:0;font-size:34px}
 nav{
  display:flex;
  justify-content:space-around;
  background:white;
- padding:15px;
+ padding:16px 5px;
  position:sticky;
  top:0;
+ z-index:5;
  box-shadow:0 2px 8px #0001;
 }
 nav a{
  text-decoration:none;
  color:#1746a2;
  font-weight:bold;
+ font-size:14px;
 }
-main{max-width:600px;margin:20px auto;padding:12px}
+main{max-width:650px;margin:20px auto;padding:12px}
 .card{
  background:white;
  padding:20px;
  border-radius:16px;
- margin-bottom:16px;
+ margin-bottom:17px;
  box-shadow:0 3px 12px #0001;
 }
 h2{color:#1746a2}
@@ -48,15 +51,16 @@ button{
  background:#1746a2;
  color:white;
  border:0;
- padding:12px 20px;
+ padding:13px 20px;
  border-radius:10px;
  font-size:15px;
  cursor:pointer;
  margin:4px;
 }
+button:disabled{opacity:.5;cursor:not-allowed}
 input,textarea{
  width:100%;
- padding:13px;
+ padding:14px;
  border:1px solid #cbd5e1;
  border-radius:10px;
  margin:8px 0;
@@ -64,12 +68,13 @@ input,textarea{
 }
 .post{
  border-top:1px solid #ddd;
- padding-top:12px;
- margin-top:12px;
+ padding:15px 0;
  overflow-wrap:anywhere;
 }
-#accountStatus{font-weight:bold;color:#1746a2}
+.post p{line-height:1.6}
 .hidden{display:none}
+#accountStatus{font-weight:bold;color:#1746a2}
+#authMessage{overflow-wrap:anywhere}
 footer{text-align:center;padding:25px;color:#64748b}
 </style>
 </head>
@@ -98,28 +103,29 @@ footer{text-align:center;padding:25px;color:#64748b}
 
 <section class="card" id="account">
 <h2>SAALIM S Account</h2>
+
 <p id="accountStatus">Checking account...</p>
 
 <div id="authForms">
-<h3>Create Account / Sign Up</h3>
+<h3>Create Account</h3>
 <input id="signupEmail" type="email"
-placeholder="Your email address">
+placeholder="Email address">
 <input id="signupPassword" type="password"
-placeholder="Create password (at least 6 characters)">
+placeholder="Password (at least 6 characters)">
 <button id="signupBtn">Sign Up</button>
 
 <hr>
 
 <h3>Login</h3>
 <input id="loginEmail" type="email"
-placeholder="Your email address">
+placeholder="Email address">
 <input id="loginPassword" type="password"
-placeholder="Your password">
+placeholder="Password">
 <button id="loginBtn">Login</button>
 </div>
 
 <div id="loggedIn" class="hidden">
-<p>You are logged in!</p>
+<p>You are logged in successfully!</p>
 <button id="logoutBtn">Logout</button>
 </div>
 
@@ -128,17 +134,19 @@ placeholder="Your password">
 
 <section class="card" id="create">
 <h2>Create a Post</h2>
-<p>Login first to share your ideas.</p>
+<p>Share your ideas with the community.</p>
+
 <textarea id="message"
+maxlength="2000"
 placeholder="What would you like to share?"></textarea>
-<button id="shareBtn">Share Post</button>
+
+<button id="shareBtn" disabled>Login to Share</button>
+<p id="postMessage" role="status"></p>
 </section>
 
 <section class="card">
 <h2>Community Posts</h2>
-<div id="posts">
-<p>Welcome to the SAALIM S community!</p>
-</div>
+<div id="posts">Loading posts...</div>
 </section>
 
 <section class="card" id="about">
@@ -165,137 +173,19 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-// SAALIM S Firebase Configuration
-const firebaseConfig = {
- apiKey: "AIzaSyB8HzmZMAkgDjvI5sF6lLrczh2H5KkP2Hk",
- authDomain: "saalim-s.firebaseapp.com",
- projectId: "saalim-s",
- storageBucket: "saalim-s.firebasestorage.app",
- messagingSenderId: "518543309456",
- appId: "1:518543309456:web:00826032be894d9043b615",
- measurementId: "G-Z0965J31S9"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-
-const status = document.getElementById("accountStatus");
-const message = document.getElementById("authMessage");
-const authForms = document.getElementById("authForms");
-const loggedIn = document.getElementById("loggedIn");
-
-function showMessage(text){
- message.textContent = text;
-}
-
-// SIGN UP
-document.getElementById("signupBtn").addEventListener("click", async () => {
- const email = document.getElementById("signupEmail").value.trim();
- const password = document.getElementById("signupPassword").value;
-
- if(!email || !password){
-  showMessage("Please enter email and password.");
-  return;
- }
-
- try{
-  await createUserWithEmailAndPassword(auth,email,password);
-  showMessage("Account created successfully!");
- }catch(error){
-  showMessage(error.message);
- }
-});
-
-// LOGIN
-document.getElementById("loginBtn").addEventListener("click", async () => {
- const email = document.getElementById("loginEmail").value.trim();
- const password = document.getElementById("loginPassword").value;
-
- if(!email || !password){
-  showMessage("Please enter email and password.");
-  return;
- }
-
- try{
-  await signInWithEmailAndPassword(auth,email,password);
-  showMessage("Login successful!");
- }catch(error){
-  showMessage(error.message);
- }
-});
-
-// LOGOUT
-document.getElementById("logoutBtn").addEventListener("click", async () => {
- try{
-  await signOut(auth);
-  showMessage("You have logged out.");
- }catch(error){
-  showMessage(error.message);
- }
-});
-
-// CHECK ACCOUNT STATUS
-onAuthStateChanged(auth, (user) => {
- if(user){
-  status.textContent = "Logged in: " + user.email;
-  authForms.classList.add("hidden");
-  loggedIn.classList.remove("hidden");
- }else{
-  status.textContent = "You are not logged in.";
-  authForms.classList.remove("hidden");
-  loggedIn.classList.add("hidden");
- }
-});
-
-// CREATE POST
-document.getElementById("shareBtn").addEventListener("click", () => {
- const user = auth.currentUser;
- const box = document.getElementById("message");
- const value = box.value.trim();
-
- if(!user){
-  alert("Please login before sharing a post.");
-  return;
- }
-
- if(!value){
-  alert("Please write something first!");
-  return;
- }
-
- const post = document.createElement("div");
- post.className = "post";
-
- const author = document.createElement("strong");
- author.textContent = user.email;
-
- const content = document.createElement("p");
- content.textContent = value;
-
- post.append(author,content);
- document.getElementById("posts").prepend(post);
-
- box.value = "";
-});
-
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-
-import {
- getAuth,
- onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-
 import {
  getFirestore,
  collection,
  addDoc,
  query,
  orderBy,
+ limit,
  onSnapshot,
  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
+// FIREBASE CONFIGURATION
 const firebaseConfig = {
  apiKey: "AIzaSyB8HzmZMAkgDjvI5sF6lLrczh2H5KkP2Hk",
  authDomain: "saalim-s.firebaseapp.com",
@@ -306,85 +196,216 @@ const firebaseConfig = {
  measurementId: "G-Z0965J31S9"
 };
 
+// INITIALIZE FIREBASE ONCE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+// ELEMENTS
+const status = document.getElementById("accountStatus");
+const authForms = document.getElementById("authForms");
+const loggedIn = document.getElementById("loggedIn");
+const authMessage = document.getElementById("authMessage");
+const postMessage = document.getElementById("postMessage");
 const messageBox = document.getElementById("message");
-const postsBox = document.getElementById("posts");
 const shareBtn = document.getElementById("shareBtn");
+const postsBox = document.getElementById("posts");
 
-let currentUser = null;
+function showAuthMessage(text){
+ authMessage.textContent = text;
+}
 
-onAuthStateChanged(auth, user => {
- currentUser = user;
- shareBtn.disabled = !user;
- shareBtn.textContent = user ? "Share Post" : "Login to Share";
-});
+function friendlyError(error){
+ const errors = {
+  "auth/email-already-in-use":
+   "This email already has an account.",
+  "auth/invalid-email":
+   "Please enter a valid email.",
+  "auth/weak-password":
+   "Password must have at least 6 characters.",
+  "auth/invalid-credential":
+   "Incorrect email or password.",
+  "auth/too-many-requests":
+   "Too many attempts. Please try again later."
+ };
 
-shareBtn.addEventListener("click", async () => {
- if (!currentUser) {
-  alert("Please login first!");
+ return errors[error.code] || error.message;
+}
+
+// SIGN UP
+document.getElementById("signupBtn")
+.addEventListener("click", async () => {
+
+ const email = document.getElementById("signupEmail").value.trim();
+ const password = document.getElementById("signupPassword").value;
+
+ if(!email || !password){
+  showAuthMessage("Enter your email and password.");
   return;
  }
 
+ try{
+  showAuthMessage("Creating account...");
+
+  await createUserWithEmailAndPassword(
+   auth,email,password
+  );
+
+  showAuthMessage("Account created successfully!");
+
+ }catch(error){
+  showAuthMessage(friendlyError(error));
+ }
+});
+
+// LOGIN
+document.getElementById("loginBtn")
+.addEventListener("click", async () => {
+
+ const email = document.getElementById("loginEmail").value.trim();
+ const password = document.getElementById("loginPassword").value;
+
+ if(!email || !password){
+  showAuthMessage("Enter your email and password.");
+  return;
+ }
+
+ try{
+  showAuthMessage("Logging in...");
+
+  await signInWithEmailAndPassword(
+   auth,email,password
+  );
+
+  showAuthMessage("Login successful!");
+
+ }catch(error){
+  showAuthMessage(friendlyError(error));
+ }
+});
+
+// LOGOUT
+document.getElementById("logoutBtn")
+.addEventListener("click", async () => {
+
+ try{
+  await signOut(auth);
+  showAuthMessage("You have logged out.");
+ }catch(error){
+  showAuthMessage(friendlyError(error));
+ }
+});
+
+// AUTH STATE
+onAuthStateChanged(auth, user => {
+
+ if(user){
+  status.textContent = "Account active";
+  authForms.classList.add("hidden");
+  loggedIn.classList.remove("hidden");
+
+  shareBtn.disabled = false;
+  shareBtn.textContent = "Share Post";
+
+ }else{
+  status.textContent = "You are not logged in.";
+  authForms.classList.remove("hidden");
+  loggedIn.classList.add("hidden");
+
+  shareBtn.disabled = true;
+  shareBtn.textContent = "Login to Share";
+ }
+});
+
+// CREATE POST
+shareBtn.addEventListener("click", async () => {
+
+ const user = auth.currentUser;
  const value = messageBox.value.trim();
 
- if (!value) {
-  alert("Write something first!");
+ if(!user){
+  postMessage.textContent = "Please login first.";
+  return;
+ }
+
+ if(!value){
+  postMessage.textContent = "Write something first.";
+  return;
+ }
+
+ if(value.length > 2000){
+  postMessage.textContent = "Post is too long.";
   return;
  }
 
  shareBtn.disabled = true;
+ postMessage.textContent = "Publishing...";
 
- try {
-  await addDoc(collection(db, "posts"), {
+ try{
+
+  await addDoc(collection(db,"posts"),{
    text: value,
-   uid: currentUser.uid,
-   email: currentUser.email,
+   uid: user.uid,
    createdAt: serverTimestamp()
   });
 
   messageBox.value = "";
- } catch(error) {
-  alert("Post failed: " + error.message);
- } finally {
-  shareBtn.disabled = !currentUser;
+  postMessage.textContent = "Your post was published!";
+
+ }catch(error){
+
+  postMessage.textContent =
+   "Post failed: " + error.message;
+
+ }finally{
+
+  shareBtn.disabled = !auth.currentUser;
+
  }
 });
 
+// LOAD POSTS IN REAL TIME
 const postsQuery = query(
- collection(db, "posts"),
- orderBy("createdAt", "desc")
+ collection(db,"posts"),
+ orderBy("createdAt","desc"),
+ limit(50)
 );
 
 onSnapshot(postsQuery, snapshot => {
+
  postsBox.replaceChildren();
 
- if(snapshot.empty) {
-  postsBox.textContent = "No posts yet. Be the first to share!";
+ if(snapshot.empty){
+  postsBox.textContent =
+   "No posts yet. Be the first to share!";
   return;
  }
 
- snapshot.forEach(doc => {
-  const data = doc.data();
+ snapshot.forEach(documentSnapshot => {
+
+  const data = documentSnapshot.data();
 
   const post = document.createElement("div");
   post.className = "post";
 
   const author = document.createElement("strong");
-  author.textContent = data.email || "SAALIM S Member";
+  author.textContent = "SAALIM S Member";
 
   const content = document.createElement("p");
   content.textContent = data.text || "";
 
-  post.append(author, content);
+  post.append(author,content);
   postsBox.append(post);
+
  });
+
 }, error => {
- postsBox.textContent = "Could not load posts: " + error.message;
+
+ postsBox.textContent =
+  "Could not load posts: " + error.message;
+
 });
 
-
+</script>
 </body>
 </html>
