@@ -1,73 +1,343 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SAALIM S</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f0f5ff;color:#172554}
-header{background:#1746a2;color:white;padding:18px;text-align:center}
-header h1{margin:0;font-size:30px}
-nav{display:flex;justify-content:space-around;background:white;padding:14px;position:sticky;top:0;box-shadow:0 2px 8px #0001}
-nav a{text-decoration:none;color:#1746a2;font-weight:bold}
-main{max-width:600px;margin:20px auto;padding:12px}
-.card{background:white;padding:20px;border-radius:16px;margin-bottom:16px;box-shadow:0 3px 12px #0001}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef3ff;
+ color:#172554
+}
+header{
+ background:#1746a2;
+ color:white;
+ text-align:center;
+ padding:24px 12px
+}
+header h1{margin:0;font-size:32px}
+nav{
+ display:flex;
+ justify-content:space-around;
+ background:white;
+ padding:15px;
+ position:sticky;
+ top:0;
+ z-index:5;
+ box-shadow:0 2px 8px #0001
+}
+nav a{
+ color:#1746a2;
+ text-decoration:none;
+ font-weight:bold
+}
+main{max-width:650px;margin:20px auto;padding:12px}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:16px;
+ margin-bottom:18px;
+ box-shadow:0 3px 12px #0001
+}
 h2{color:#1746a2}
-button{background:#1746a2;color:white;border:0;padding:12px 20px;border-radius:10px;font-size:15px;cursor:pointer}
-input,textarea{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;margin:8px 0;font-size:15px}
-.post{border-top:1px solid #ddd;padding-top:12px;margin-top:12px}
+input,textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid #cbd5e1;
+ border-radius:10px;
+ margin:8px 0;
+ font-size:16px
+}
+button{
+ background:#1746a2;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:10px;
+ font-size:15px;
+ margin:5px 3px;
+ cursor:pointer
+}
+button:disabled{opacity:.5}
+.secondary{background:#64748b}
+.post{
+ border-top:1px solid #ddd;
+ padding:15px 0;
+ overflow-wrap:anywhere
+}
+.small{font-size:13px;color:#64748b}
+#message{color:#1746a2;font-weight:bold}
 footer{text-align:center;padding:25px;color:#64748b}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>SAALIM S</h1>
 <p>Connect • Learn • Create • Share</p>
+<p>🌍 One World, One Community</p>
 </header>
+
 <nav>
 <a href="#home">Home</a>
+<a href="#account">Account</a>
 <a href="#create">Create</a>
-<a href="#about">About</a>
 </nav>
+
 <main>
+
 <section class="card" id="home">
 <h2>Welcome to SAALIM S!</h2>
 <p>Connect with people. Learn new things. Share your ideas.</p>
-<p>Afaan Oromoo • Amharic • English</p>
+<p>🌍 Afaan Oromoo • Amharic • English</p>
+</section>
+
+<section class="card" id="account">
+<h2>👤 Create Account</h2>
+<input id="signup-email" type="email"
+placeholder="Your email address">
+<input id="signup-password" type="password"
+placeholder="Create password">
+<button id="signup-btn">Create Account</button>
+
+<hr>
+
+<h2>🔐 Login</h2>
+<input id="login-email" type="email"
+placeholder="Your email address">
+<input id="login-password" type="password"
+placeholder="Your password">
+<button id="login-btn">Login</button>
+
+<button id="logout-btn" class="secondary" hidden>
+Logout
+</button>
+
+<p id="user-status">You are not logged in.</p>
+<p id="message" role="status"></p>
 </section>
 
 <section class="card" id="create">
-<h2>Create a Post</h2>
-<textarea id="message" placeholder="What would you like to share?"></textarea>
-<button onclick="addPost()">Share Post</button>
+<h2>✍️ Create a Post</h2>
+<textarea id="post-message"
+placeholder="What would you like to share?"
+rows="4"></textarea>
+<button id="share-btn" disabled>Share Post</button>
+<p class="small">Login to share your ideas.</p>
 </section>
 
 <section class="card">
-<h2>Community Posts</h2>
+<h2>🌍 Community Posts</h2>
 <div id="posts">
-<p>Welcome to the SAALIM S community!</p>
+<p>Loading posts...</p>
 </div>
 </section>
 
-<section class="card" id="about">
+<section class="card">
 <h2>About SAALIM S</h2>
 <p>A place to connect, learn, create and share ideas.</p>
+<p>Built for everyone around the world.</p>
 </section>
-</main>
-<footer>© 2026 SAALIM S</footer>
 
-<script>
-function addPost(){
- const box=document.getElementById("message");
- const value=box.value.trim();
- if(!value){alert("Please write something first!");return;}
- const post=document.createElement("div");
- post.className="post";
- post.textContent=value;
- document.getElementById("posts").prepend(post);
- box.value="";
+</main>
+
+<footer>© 2026 SAALIM S. All rights reserved.</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged
 }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ addDoc,
+ query,
+ orderBy,
+ onSnapshot,
+ serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+// FIREBASE CONFIGURATION
+
+const firebaseConfig = {
+ apiKey: "AIzaSyB8HzmZMAkgDjvI5sF6lLrczh2H5KkP2Hk",
+ authDomain: "saalim-s.firebaseapp.com",
+ projectId: "saalim-s",
+ storageBucket: "saalim-s.firebasestorage.app",
+ messagingSenderId: "518543309456",
+ appId: "1:518543309456:web:00826032be894d9043b615",
+ measurementId: "G-Z0965J31S9"
+};
+
+// INITIALIZE FIREBASE
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const message = document.getElementById("message");
+const postsBox = document.getElementById("posts");
+
+let currentUser = null;
+
+// SIGN UP
+
+document.getElementById("signup-btn").onclick =
+async function(){
+
+ const email = document.getElementById("signup-email").value.trim();
+ const password = document.getElementById("signup-password").value;
+
+ try{
+  await createUserWithEmailAndPassword(auth,email,password);
+  message.textContent = "Account created successfully!";
+ }catch(error){
+  message.textContent = error.message;
+ }
+};
+
+// LOGIN
+
+document.getElementById("login-btn").onclick =
+async function(){
+
+ const email = document.getElementById("login-email").value.trim();
+ const password = document.getElementById("login-password").value;
+
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  message.textContent = "Welcome to SAALIM S!";
+ }catch(error){
+  message.textContent = error.message;
+ }
+};
+
+// LOGOUT
+
+document.getElementById("logout-btn").onclick =
+async function(){
+
+ try{
+  await signOut(auth);
+  message.textContent = "You have logged out.";
+ }catch(error){
+  message.textContent = error.message;
+ }
+};
+
+// CHECK LOGIN STATUS
+
+onAuthStateChanged(auth,(user)=>{
+
+ currentUser = user;
+
+ const status = document.getElementById("user-status");
+
+ if(user){
+  status.textContent = "Logged in as: " + user.email;
+  document.getElementById("logout-btn").hidden = false;
+  document.getElementById("share-btn").disabled = false;
+ }else{
+  status.textContent = "You are not logged in.";
+  document.getElementById("logout-btn").hidden = true;
+  document.getElementById("share-btn").disabled = true;
+ }
+
+});
+
+// SHARE POST
+
+document.getElementById("share-btn").onclick =
+async function(){
+
+ if(!currentUser){
+  message.textContent = "Please login first.";
+  return;
+ }
+
+ const box = document.getElementById("post-message");
+ const content = box.value.trim();
+
+ if(!content){
+  message.textContent = "Please write something first.";
+  return;
+ }
+
+ try{
+
+  await addDoc(collection(db,"posts"),{
+   content: content,
+   uid: currentUser.uid,
+   author: currentUser.email,
+   createdAt: serverTimestamp()
+  });
+
+  box.value = "";
+  message.textContent = "Your post was shared!";
+
+ }catch(error){
+  message.textContent = error.message;
+ }
+
+};
+
+// DISPLAY COMMUNITY POSTS
+
+const postsQuery = query(
+ collection(db,"posts"),
+ orderBy("createdAt","desc")
+);
+
+onSnapshot(postsQuery,(snapshot)=>{
+
+ postsBox.replaceChildren();
+
+ if(snapshot.empty){
+  postsBox.textContent = "No posts yet. Be the first to share!";
+  return;
+ }
+
+ snapshot.forEach((doc)=>{
+
+  const data = doc.data();
+
+  const post = document.createElement("div");
+  post.className = "post";
+
+  const author = document.createElement("strong");
+  author.textContent = data.author || "SAALIM S Member";
+
+  const content = document.createElement("p");
+  content.textContent = data.content || "";
+
+  post.append(author,content);
+  postsBox.appendChild(post);
+
+ });
+
+},(error)=>{
+ postsBox.textContent = "Unable to load posts: " + error.message;
+});
+
 </script>
+
 </body>
 </html>
