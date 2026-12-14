@@ -1,32 +1,96 @@
 
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="om">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1746a2">
 <title>SAALIM S</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f0f5ff;color:#172554}
-header{background:#1746a2;color:white;padding:22px;text-align:center}
-header h1{margin:0;font-size:32px}
-nav{display:flex;justify-content:space-around;background:white;padding:15px 3px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
-nav a{text-decoration:none;color:#1746a2;font-weight:bold;font-size:13px}
-main{max-width:650px;margin:18px auto;padding:10px}
-.card{background:white;padding:18px;border-radius:16px;margin-bottom:16px;box-shadow:0 3px 12px #0001}
-h2{color:#1746a2}
-input,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
-button{background:#1746a2;color:white;border:0;padding:12px 17px;border-radius:10px;margin:4px;cursor:pointer}
-button:disabled{opacity:.5}
-.post{border-top:1px solid #ddd;padding:15px 0;overflow-wrap:anywhere}
-.post p{line-height:1.6;white-space:pre-wrap}
-.small{font-size:13px;color:#64748b}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f0f5ff;
+ color:#172554;
+}
+header{
+ background:#1746a2;
+ color:white;
+ padding:20px;
+ text-align:center;
+}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0 0}
+.container{
+ max-width:650px;
+ margin:20px auto;
+ padding:12px;
+}
+.card{
+ background:white;
+ padding:18px;
+ border-radius:14px;
+ margin-bottom:16px;
+ box-shadow:0 3px 12px #0000000c;
+}
+input,textarea,button{
+ width:100%;
+ padding:13px;
+ margin:7px 0;
+ border-radius:9px;
+ border:1px solid #cbd5e1;
+ font-size:15px;
+}
+textarea{min-height:90px;resize:vertical}
+button{
+ background:#1746a2;
+ color:white;
+ border:0;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#64748b}
+.danger{background:#b91c1c}
 .hidden{display:none}
-#message,#authMessage{overflow-wrap:anywhere}
-footer{text-align:center;padding:25px;color:#64748b}
+.post{
+ background:white;
+ border-radius:13px;
+ padding:16px;
+ margin-bottom:14px;
+ box-shadow:0 3px 12px #0000000c;
+ overflow-wrap:anywhere;
+}
+.post p{white-space:pre-wrap;line-height:1.5}
+.author{font-weight:bold;color:#1746a2}
+.date{font-size:12px;color:#64748b}
+.actions{
+ display:flex;
+ gap:8px;
+}
+.actions button{flex:1}
+.comments{
+ background:#f1f5f9;
+ padding:10px;
+ border-radius:9px;
+ margin-top:10px;
+}
+.comment{
+ padding:8px;
+ border-bottom:1px solid #ddd;
+}
+#status{
+ text-align:center;
+ color:#1746a2;
+ padding:8px;
+}
+footer{text-align:center;padding:20px;color:#64748b}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -34,349 +98,428 @@ footer{text-align:center;padding:25px;color:#64748b}
 <p>Connect • Learn • Create • Share</p>
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#account">Account</a>
-<a href="#profile">Profile</a>
-<a href="#create">Create</a>
-<a href="#search">Search</a>
-</nav>
+<div class="container">
 
-<main>
-<section class="card" id="home">
-<h2>Welcome to SAALIM S 🌍</h2>
-<p>Connect with people. Learn new things. Share your ideas.</p>
-<p>Afaan Oromoo • Amharic • English</p>
-</section>
+<div class="card" id="authCard">
+<h2 id="authTitle">Create Account</h2>
 
-<section class="card" id="account">
-<h2>Account</h2>
-<p id="accountStatus">Checking account...</p>
-<div id="authForms">
-<h3>Create Account</h3>
-<input id="signupName" placeholder="Your name" maxlength="40">
-<input id="signupEmail" type="email" placeholder="Email address">
-<input id="signupPassword" type="password" placeholder="Password (at least 6 characters)">
-<button id="signupBtn">Sign Up</button>
-<hr>
-<h3>Login</h3>
-<input id="loginEmail" type="email" placeholder="Email address">
-<input id="loginPassword" type="password" placeholder="Password">
-<button id="loginBtn">Login</button>
+<form id="signupForm">
+<input id="name" placeholder="Your full name" maxlength="40" required>
+<input id="signupEmail" type="email" placeholder="Email address" required>
+<input id="signupPassword" type="password" placeholder="Password (at least 6 characters)" minlength="6" required>
+<button type="submit">Create Account</button>
+</form>
+
+<form id="loginForm" class="hidden">
+<input id="loginEmail" type="email" placeholder="Email address" required>
+<input id="loginPassword" type="password" placeholder="Password" required>
+<button type="submit">Login</button>
+</form>
+
+<button class="secondary" id="switchAuth">Already have an account? Login</button>
 </div>
-<div id="loggedIn" class="hidden">
-<p>You are logged in!</p>
-<button id="logoutBtn">Logout</button>
+
+<div class="card hidden" id="userCard">
+<h3 id="welcome"></h3>
+<p>You are logged in to SAALIM S.</p>
+<button class="danger" id="logoutBtn">Logout</button>
 </div>
-<p id="authMessage" role="status"></p>
-</section>
 
-<section class="card hidden" id="profile">
-<h2>My Profile</h2>
-<h3 id="profileName"></h3>
-<p id="profileEmail"></p>
-<p id="profileStats"></p>
-</section>
-
-<section class="card" id="create">
-<h2>Create a Post</h2>
-<textarea id="postText" maxlength="2000" placeholder="What would you like to share?"></textarea>
+<div class="card">
+<h2>Share a Post</h2>
+<textarea id="message" maxlength="2000"
+placeholder="What would you like to share?"></textarea>
 <button id="shareBtn" disabled>Login to Share</button>
-<p id="postMessage" role="status"></p>
-</section>
+</div>
 
-<section class="card" id="search">
-<h2>Find Members</h2>
-<input id="searchName" placeholder="Search by name">
-<button id="searchBtn">Search</button>
-<div id="searchResults"></div>
-</section>
+<div id="status">Loading SAALIM S...</div>
 
-<section class="card">
-<h2>Community Posts</h2>
-<div id="posts">Loading posts...</div>
-</section>
+<h2>Latest Posts</h2>
+<div id="posts"></div>
 
-<section class="card">
-<h2>About SAALIM S</h2>
-<p>A place to connect, learn, create and share ideas.</p>
-<p>Our mission is to bring people together.</p>
-</section>
-</main>
+</div>
 
-<footer>© 2026 SAALIM S</footer>
+<footer>© 2026 SAALIM S • Connect with the world</footer>
 
 <script type="module">
+
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
- getAuth,createUserWithEmailAndPassword,
- signInWithEmailAndPassword,signOut,onAuthStateChanged
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged,
+ updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 import {
- getFirestore,collection,addDoc,doc,setDoc,
- getDoc,getDocs,query,orderBy,limit,
- onSnapshot,serverTimestamp,updateDoc,
- arrayUnion,arrayRemove
+ getFirestore,
+ collection,
+ addDoc,
+ query,
+ orderBy,
+ onSnapshot,
+ serverTimestamp,
+ doc,
+ setDoc,
+ deleteDoc,
+ getDoc,
+ getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-// YOUR FIREBASE PROJECT
-const firebaseConfig={
- apiKey:"AIzaSyB8HzmZMAkgDjvI5sF6lLrczh2H5KkP2Hk",
- authDomain:"saalim-s.firebaseapp.com",
- projectId:"saalim-s",
- storageBucket:"saalim-s.firebasestorage.app",
- messagingSenderId:"518543309456",
- appId:"1:518543309456:web:00826032be894d9043b615",
- measurementId:"G-Z0965J31S9"
+const firebaseConfig = {
+ apiKey: "AIzaSyB8HzmZMAkgDjvI5sF6lLrczh2H5KkP2Hk",
+ authDomain: "saalim-s.firebaseapp.com",
+ projectId: "saalim-s",
+ storageBucket: "saalim-s.firebasestorage.app",
+ messagingSenderId: "518543309456",
+ appId: "1:518543309456:web:00826032be894d9043b615",
+ measurementId: "G-Z0965J31S9"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-const $=id=>document.getElementById(id);
-const say=(id,text)=>$(id).textContent=text;
+const $ = id => document.getElementById(id);
 
-function errorText(e){
- const errors={
- "auth/email-already-in-use":"Email already registered.",
- "auth/invalid-email":"Invalid email address.",
- "auth/weak-password":"Password must have at least 6 characters.",
- "auth/invalid-credential":"Incorrect email or password.",
- "permission-denied":"Database permission denied. Check Firestore Rules."
- };
- return errors[e.code]||e.message;
+let currentUser = null;
+let showingLogin = false;
+
+function status(message){
+ $("status").textContent = message;
 }
 
-// SIGN UP
-$("signupBtn").onclick=async()=>{
- const name=$("signupName").value.trim();
- const email=$("signupEmail").value.trim();
- const password=$("signupPassword").value;
+function showError(error){
+ alert(error.message || "Something went wrong.");
+}
 
- if(!name||!email||!password){
-  say("authMessage","Please complete all fields.");
-  return;
- }
+// Switch between signup and login
+
+$("switchAuth").addEventListener("click",()=>{
+ showingLogin = !showingLogin;
+
+ $("signupForm").classList.toggle("hidden",showingLogin);
+ $("loginForm").classList.toggle("hidden",!showingLogin);
+
+ $("authTitle").textContent =
+ showingLogin ? "Login" : "Create Account";
+
+ $("switchAuth").textContent =
+ showingLogin
+ ? "New here? Create Account"
+ : "Already have an account? Login";
+});
+
+// Create account
+
+$("signupForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const name = $("name").value.trim();
+ const email = $("signupEmail").value.trim();
+ const password = $("signupPassword").value;
+
+ if(!name) return alert("Enter your name.");
 
  try{
-  say("authMessage","Creating account...");
-  const result=await createUserWithEmailAndPassword(auth,email,password);
-  await setDoc(doc(db,"users",result.user.uid),{
-   name:name,
-   email:email,
-   followers:0,
-   following:0,
-   createdAt:serverTimestamp()
-  });
-  say("authMessage","Account created successfully!");
- }catch(e){say("authMessage",errorText(e))}
-};
-
-// LOGIN
-$("loginBtn").onclick=async()=>{
- try{
-  say("authMessage","Logging in...");
-  await signInWithEmailAndPassword(
-   auth,$("loginEmail").value.trim(),
-   $("loginPassword").value
+  const result = await createUserWithEmailAndPassword(
+   auth,email,password
   );
-  say("authMessage","Login successful!");
- }catch(e){say("authMessage",errorText(e))}
-};
 
-// LOGOUT
-$("logoutBtn").onclick=async()=>{
- try{
-  await signOut(auth);
-  say("authMessage","Logged out.");
- }catch(e){say("authMessage",errorText(e))}
-};
+  await updateProfile(result.user,{
+   displayName:name
+  });
 
-// ACCOUNT STATE
-onAuthStateChanged(auth,async user=>{
- const logged=!!user;
- $("authForms").classList.toggle("hidden",logged);
- $("loggedIn").classList.toggle("hidden",!logged);
- $("profile").classList.toggle("hidden",!logged);
- $("accountStatus").textContent=logged?"Account active":"Not logged in";
- $("shareBtn").disabled=!logged;
- $("shareBtn").textContent=logged?"Share Post":"Login to Share";
+  alert("Welcome to SAALIM S!");
+  $("signupForm").reset();
 
- if(user){
-  try{
-   const snap=await getDoc(doc(db,"users",user.uid));
-   const data=snap.exists()?snap.data():{};
-   say("profileName",data.name||"SAALIM S Member");
-   say("profileEmail",user.email||"");
-   say("profileStats",
-    "Followers: "+(data.followers||0)+
-    " • Following: "+(data.following||0));
-  }catch(e){say("authMessage",errorText(e))}
+ }catch(error){
+  showError(error);
  }
 });
 
-// CREATE POST
-$("shareBtn").onclick=async()=>{
- const user=auth.currentUser;
- const text=$("postText").value.trim();
- if(!user||!text)return;
+// Login
 
- $("shareBtn").disabled=true;
- say("postMessage","Publishing...");
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ try{
+  await signInWithEmailAndPassword(
+   auth,
+   $("loginEmail").value.trim(),
+   $("loginPassword").value
+  );
+
+  $("loginForm").reset();
+
+ }catch(error){
+  showError(error);
+ }
+});
+
+// Logout
+
+$("logoutBtn").addEventListener("click",async()=>{
+ try{
+  await signOut(auth);
+ }catch(error){
+  showError(error);
+ }
+});
+
+// Authentication state
+
+onAuthStateChanged(auth,user=>{
+ currentUser = user;
+
+ $("authCard").classList.toggle("hidden",!!user);
+ $("userCard").classList.toggle("hidden",!user);
+
+ $("shareBtn").disabled = !user;
+ $("shareBtn").textContent =
+ user ? "Share Post" : "Login to Share";
+
+ if(user){
+  $("welcome").textContent =
+   "Welcome, " + (user.displayName || "Member");
+ }
+});
+
+// Share post
+
+$("shareBtn").addEventListener("click",async()=>{
+ if(!currentUser){
+  alert("Please login first.");
+  return;
+ }
+
+ const text = $("message").value.trim();
+
+ if(!text){
+  alert("Write something first.");
+  return;
+ }
+
+ $("shareBtn").disabled = true;
 
  try{
   await addDoc(collection(db,"posts"),{
    text:text,
-   uid:user.uid,
-   author:user.displayName||"SAALIM S Member",
-   likes:[],
+   uid:currentUser.uid,
+   author:currentUser.displayName || "SAALIM S Member",
    createdAt:serverTimestamp()
   });
-  $("postText").value="";
-  say("postMessage","Post published!");
- }catch(e){say("postMessage",errorText(e))}
- finally{$("shareBtn").disabled=!auth.currentUser}
-};
 
-// LIKE POST
-async function likePost(postId,likes){
- const user=auth.currentUser;
- if(!user){alert("Please login first.");return}
- try{
-  const postRef=doc(db,"posts",postId);
-  if(likes.includes(user.uid)){
-   await updateDoc(postRef,{likes:arrayRemove(user.uid)});
-  }else{
-   await updateDoc(postRef,{likes:arrayUnion(user.uid)});
-  }
- }catch(e){alert(errorText(e))}
-}
+  $("message").value = "";
 
-// COMMENT
-async function commentPost(postId,input){
- const user=auth.currentUser;
- const text=input.value.trim();
- if(!user){alert("Please login first.");return}
- if(!text)return;
-
- try{
-  await addDoc(collection(db,"posts",postId,"comments"),{
-   uid:user.uid,
-   text:text,
-   createdAt:serverTimestamp()
-  });
-  input.value="";
-  alert("Comment published!");
- }catch(e){alert(errorText(e))}
-}
-
-// LOAD COMMENTS
-async function showComments(postId,container){
- try{
-  const q=query(
-   collection(db,"posts",postId,"comments"),
-   orderBy("createdAt","asc"),limit(30)
-  );
-  const snap=await getDocs(q);
-  container.replaceChildren();
-
-  snap.forEach(item=>{
-   const p=document.createElement("p");
-   p.textContent=item.data().text;
-   container.append(p);
-  });
- }catch(e){
-  container.textContent=errorText(e);
+ }catch(error){
+  showError(error);
+ }finally{
+  $("shareBtn").disabled = !currentUser;
  }
-}
+});
 
-// LOAD POSTS
-const postsQuery=query(
+// Display posts
+
+const postsQuery = query(
  collection(db,"posts"),
- orderBy("createdAt","desc"),
- limit(50)
+ orderBy("createdAt","desc")
 );
 
-onSnapshot(postsQuery,snapshot=>{
- const box=$("posts");
+onSnapshot(postsQuery, snapshot=>{
+ const box = $("posts");
  box.replaceChildren();
 
  if(snapshot.empty){
-  box.textContent="No posts yet. Be the first!";
+  box.textContent =
+   "No posts yet. Be the first to share!";
   return;
  }
 
- snapshot.forEach(item=>{
-  const data=item.data();
-  const likes=Array.isArray(data.likes)?data.likes:[];
-  const post=document.createElement("div");
-  post.className="post";
+ snapshot.forEach(postDoc=>{
+  const data = postDoc.data();
+  const post = document.createElement("div");
+  post.className = "post";
 
-  const author=document.createElement("strong");
-  author.textContent=data.author||"SAALIM S Member";
+  const author = document.createElement("div");
+  author.className = "author";
+  author.textContent = data.author || "SAALIM S Member";
 
-  const content=document.createElement("p");
-  content.textContent=data.text||"";
+  const date = document.createElement("div");
+  date.className = "date";
+  date.textContent = data.createdAt
+   ? data.createdAt.toDate().toLocaleString()
+   : "Just now";
 
-  const like=document.createElement("button");
-  like.textContent="♥ Like ("+likes.length+")";
-  like.onclick=()=>likePost(item.id,likes);
+  const content = document.createElement("p");
+  content.textContent = data.text || "";
 
-  const commentInput=document.createElement("input");
-  commentInput.placeholder="Write a comment...";
+  const actions = document.createElement("div");
+  actions.className = "actions";
 
-  const commentButton=document.createElement("button");
-  commentButton.textContent="Comment";
-  commentButton.onclick=()=>commentPost(item.id,commentInput);
+  const likeBtn = document.createElement("button");
+  likeBtn.textContent = "❤️ Like";
 
-  const comments=document.createElement("div");
-  comments.className="small";
+  const commentBtn = document.createElement("button");
+  commentBtn.className = "secondary";
+  commentBtn.textContent = "💬 Comments";
 
-  const showButton=document.createElement("button");
-  showButton.textContent="View Comments";
-  showButton.onclick=()=>showComments(item.id,comments);
+  actions.append(likeBtn,commentBtn);
 
-  post.append(author,content,like,commentInput,
-   commentButton,showButton,comments);
-  box.append(post);
- });
-},error=>{
- say("posts",errorText(error));
-});
+  const commentsArea = document.createElement("div");
+  commentsArea.className = "comments hidden";
 
-// SEARCH MEMBERS
-$("searchBtn").onclick=async()=>{
- const term=$("searchName").value.trim().toLowerCase();
- const results=$("searchResults");
- results.textContent="Searching...";
+  // Like button
 
- if(term.length<2){
-  results.textContent="Enter at least 2 letters.";
-  return;
- }
+  async function updateLike(){
+   if(!currentUser){
+    alert("Login to like posts.");
+    return;
+   }
 
- try{
-  const snap=await getDocs(query(collection(db,"users"),limit(50)));
-  results.replaceChildren();
+   const likeRef = doc(
+    db,"posts",postDoc.id,"likes",currentUser.uid
+   );
 
-  snap.forEach(item=>{
-   const data=item.data();
-   if((data.name||"").toLowerCase().includes(term)){
-    const row=document.createElement("p");
-    row.textContent=(data.name||"Member")+" • "+(data.followers||0)+" followers";
-    results.append(row);
+   try{
+    const existing = await getDoc(likeRef);
+
+    if(existing.exists()){
+     await deleteDoc(likeRef);
+    }else{
+     await setDoc(likeRef,{
+      uid:currentUser.uid,
+      createdAt:serverTimestamp()
+     });
+    }
+
+    await refreshLikes();
+
+   }catch(error){
+    showError(error);
+   }
+  }
+
+  async function refreshLikes(){
+   try{
+    const likes = await getDocs(
+     collection(db,"posts",postDoc.id,"likes")
+    );
+
+    const liked = currentUser &&
+     likes.docs.some(d=>d.id===currentUser.uid);
+
+    likeBtn.textContent =
+     "❤️ " + likes.size + " Likes" +
+     (liked ? " ✓" : "");
+   }catch(error){
+    likeBtn.textContent = "❤️ Like";
+   }
+  }
+
+  likeBtn.addEventListener("click",updateLike);
+
+  // Comments
+
+  commentBtn.addEventListener("click",async()=>{
+   commentsArea.classList.toggle("hidden");
+
+   if(commentsArea.dataset.loaded === "yes") return;
+
+   commentsArea.dataset.loaded = "yes";
+
+   try{
+    const comments = await getDocs(query(
+     collection(db,"posts",postDoc.id,"comments"),
+     orderBy("createdAt","asc")
+    ));
+
+    comments.forEach(commentDoc=>{
+     const d = commentDoc.data();
+     const item = document.createElement("div");
+     item.className = "comment";
+
+     const author = document.createElement("strong");
+     author.textContent = d.author || "Member";
+
+     const message = document.createElement("p");
+     message.textContent = d.text || "";
+
+     item.append(author,message);
+     commentsArea.append(item);
+    });
+
+    if(comments.empty){
+     commentsArea.prepend(
+      document.createTextNode("No comments yet.")
+     );
+    }
+
+   }catch(error){
+    commentsArea.textContent =
+     "Could not load comments: " + error.message;
    }
   });
 
-  if(!results.children.length)
-   results.textContent="No members found.";
- }catch(e){results.textContent=errorText(e)}
-};
+  const commentInput = document.createElement("input");
+  commentInput.placeholder = "Write a comment...";
+  commentInput.maxLength = 500;
+
+  const sendComment = document.createElement("button");
+  sendComment.textContent = "Send Comment";
+
+  sendComment.addEventListener("click",async()=>{
+   if(!currentUser){
+    alert("Login to comment.");
+    return;
+   }
+
+   const text = commentInput.value.trim();
+   if(!text) return;
+
+   sendComment.disabled = true;
+
+   try{
+    await addDoc(
+     collection(db,"posts",postDoc.id,"comments"),
+     {
+      text:text,
+      uid:currentUser.uid,
+      author:currentUser.displayName || "Member",
+      createdAt:serverTimestamp()
+     }
+    );
+
+    commentInput.value = "";
+    commentsArea.dataset.loaded = "";
+    commentsArea.replaceChildren();
+    commentBtn.click();
+
+   }catch(error){
+    showError(error);
+   }finally{
+    sendComment.disabled = false;
+   }
+  });
+
+  commentsArea.append(commentInput,sendComment);
+
+  post.append(author,date,content,actions,commentsArea);
+  box.append(post);
+
+  refreshLikes();
+ });
+
+},error=>{
+ status("Could not load posts: " + error.message);
+});
+
+status("SAALIM S is ready!");
+
 </script>
 </body>
 </html>
-
