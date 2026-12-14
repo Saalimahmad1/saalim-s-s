@@ -3,82 +3,30 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1746a2">
 <title>SAALIM S</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f0f5ff;
- color:#172554;
-}
-header{
- background:#1746a2;
- color:white;
- padding:25px 15px;
- text-align:center;
-}
-header h1{margin:0;font-size:34px}
-nav{
- display:flex;
- justify-content:space-around;
- background:white;
- padding:16px 5px;
- position:sticky;
- top:0;
- z-index:5;
- box-shadow:0 2px 8px #0001;
-}
-nav a{
- text-decoration:none;
- color:#1746a2;
- font-weight:bold;
- font-size:14px;
-}
-main{max-width:650px;margin:20px auto;padding:12px}
-.card{
- background:white;
- padding:20px;
- border-radius:16px;
- margin-bottom:17px;
- box-shadow:0 3px 12px #0001;
-}
+body{margin:0;font-family:Arial;background:#f0f5ff;color:#172554}
+header{background:#1746a2;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:32px}
+nav{display:flex;justify-content:space-around;background:white;padding:15px 3px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
+nav a{text-decoration:none;color:#1746a2;font-weight:bold;font-size:13px}
+main{max-width:650px;margin:18px auto;padding:10px}
+.card{background:white;padding:18px;border-radius:16px;margin-bottom:16px;box-shadow:0 3px 12px #0001}
 h2{color:#1746a2}
-button{
- background:#1746a2;
- color:white;
- border:0;
- padding:13px 20px;
- border-radius:10px;
- font-size:15px;
- cursor:pointer;
- margin:4px;
-}
-button:disabled{opacity:.5;cursor:not-allowed}
-input,textarea{
- width:100%;
- padding:14px;
- border:1px solid #cbd5e1;
- border-radius:10px;
- margin:8px 0;
- font-size:15px;
-}
-.post{
- border-top:1px solid #ddd;
- padding:15px 0;
- overflow-wrap:anywhere;
-}
-.post p{line-height:1.6}
+input,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+button{background:#1746a2;color:white;border:0;padding:12px 17px;border-radius:10px;margin:4px;cursor:pointer}
+button:disabled{opacity:.5}
+.post{border-top:1px solid #ddd;padding:15px 0;overflow-wrap:anywhere}
+.post p{line-height:1.6;white-space:pre-wrap}
+.small{font-size:13px;color:#64748b}
 .hidden{display:none}
-#accountStatus{font-weight:bold;color:#1746a2}
-#authMessage{overflow-wrap:anywhere}
+#message,#authMessage{overflow-wrap:anywhere}
 footer{text-align:center;padding:25px;color:#64748b}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -89,59 +37,59 @@ footer{text-align:center;padding:25px;color:#64748b}
 <nav>
 <a href="#home">Home</a>
 <a href="#account">Account</a>
+<a href="#profile">Profile</a>
 <a href="#create">Create</a>
-<a href="#about">About</a>
+<a href="#search">Search</a>
 </nav>
 
 <main>
-
 <section class="card" id="home">
-<h2>Welcome to SAALIM S!</h2>
+<h2>Welcome to SAALIM S 🌍</h2>
 <p>Connect with people. Learn new things. Share your ideas.</p>
 <p>Afaan Oromoo • Amharic • English</p>
 </section>
 
 <section class="card" id="account">
-<h2>SAALIM S Account</h2>
-
+<h2>Account</h2>
 <p id="accountStatus">Checking account...</p>
-
 <div id="authForms">
 <h3>Create Account</h3>
-<input id="signupEmail" type="email"
-placeholder="Email address">
-<input id="signupPassword" type="password"
-placeholder="Password (at least 6 characters)">
+<input id="signupName" placeholder="Your name" maxlength="40">
+<input id="signupEmail" type="email" placeholder="Email address">
+<input id="signupPassword" type="password" placeholder="Password (at least 6 characters)">
 <button id="signupBtn">Sign Up</button>
-
 <hr>
-
 <h3>Login</h3>
-<input id="loginEmail" type="email"
-placeholder="Email address">
-<input id="loginPassword" type="password"
-placeholder="Password">
+<input id="loginEmail" type="email" placeholder="Email address">
+<input id="loginPassword" type="password" placeholder="Password">
 <button id="loginBtn">Login</button>
 </div>
-
 <div id="loggedIn" class="hidden">
-<p>You are logged in successfully!</p>
+<p>You are logged in!</p>
 <button id="logoutBtn">Logout</button>
 </div>
-
 <p id="authMessage" role="status"></p>
+</section>
+
+<section class="card hidden" id="profile">
+<h2>My Profile</h2>
+<h3 id="profileName"></h3>
+<p id="profileEmail"></p>
+<p id="profileStats"></p>
 </section>
 
 <section class="card" id="create">
 <h2>Create a Post</h2>
-<p>Share your ideas with the community.</p>
-
-<textarea id="message"
-maxlength="2000"
-placeholder="What would you like to share?"></textarea>
-
+<textarea id="postText" maxlength="2000" placeholder="What would you like to share?"></textarea>
 <button id="shareBtn" disabled>Login to Share</button>
 <p id="postMessage" role="status"></p>
+</section>
+
+<section class="card" id="search">
+<h2>Find Members</h2>
+<input id="searchName" placeholder="Search by name">
+<button id="searchBtn">Search</button>
+<div id="searchResults"></div>
 </section>
 
 <section class="card">
@@ -149,263 +97,286 @@ placeholder="What would you like to share?"></textarea>
 <div id="posts">Loading posts...</div>
 </section>
 
-<section class="card" id="about">
+<section class="card">
 <h2>About SAALIM S</h2>
 <p>A place to connect, learn, create and share ideas.</p>
 <p>Our mission is to bring people together.</p>
 </section>
-
 </main>
 
 <footer>© 2026 SAALIM S</footer>
 
 <script type="module">
-
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- signOut,
- onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 import {
- getFirestore,
- collection,
- addDoc,
- query,
- orderBy,
- limit,
- onSnapshot,
- serverTimestamp
-}
-from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+ getFirestore,collection,addDoc,doc,setDoc,
+ getDoc,getDocs,query,orderBy,limit,
+ onSnapshot,serverTimestamp,updateDoc,
+ arrayUnion,arrayRemove
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-// FIREBASE CONFIGURATION
-const firebaseConfig = {
- apiKey: "AIzaSyB8HzmZMAkgDjvI5sF6lLrczh2H5KkP2Hk",
- authDomain: "saalim-s.firebaseapp.com",
- projectId: "saalim-s",
- storageBucket: "saalim-s.firebasestorage.app",
- messagingSenderId: "518543309456",
- appId: "1:518543309456:web:00826032be894d9043b615",
- measurementId: "G-Z0965J31S9"
+// YOUR FIREBASE PROJECT
+const firebaseConfig={
+ apiKey:"AIzaSyB8HzmZMAkgDjvI5sF6lLrczh2H5KkP2Hk",
+ authDomain:"saalim-s.firebaseapp.com",
+ projectId:"saalim-s",
+ storageBucket:"saalim-s.firebasestorage.app",
+ messagingSenderId:"518543309456",
+ appId:"1:518543309456:web:00826032be894d9043b615",
+ measurementId:"G-Z0965J31S9"
 };
 
-// INITIALIZE FIREBASE ONCE
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-// ELEMENTS
-const status = document.getElementById("accountStatus");
-const authForms = document.getElementById("authForms");
-const loggedIn = document.getElementById("loggedIn");
-const authMessage = document.getElementById("authMessage");
-const postMessage = document.getElementById("postMessage");
-const messageBox = document.getElementById("message");
-const shareBtn = document.getElementById("shareBtn");
-const postsBox = document.getElementById("posts");
+const $=id=>document.getElementById(id);
+const say=(id,text)=>$(id).textContent=text;
 
-function showAuthMessage(text){
- authMessage.textContent = text;
-}
-
-function friendlyError(error){
- const errors = {
-  "auth/email-already-in-use":
-   "This email already has an account.",
-  "auth/invalid-email":
-   "Please enter a valid email.",
-  "auth/weak-password":
-   "Password must have at least 6 characters.",
-  "auth/invalid-credential":
-   "Incorrect email or password.",
-  "auth/too-many-requests":
-   "Too many attempts. Please try again later."
+function errorText(e){
+ const errors={
+ "auth/email-already-in-use":"Email already registered.",
+ "auth/invalid-email":"Invalid email address.",
+ "auth/weak-password":"Password must have at least 6 characters.",
+ "auth/invalid-credential":"Incorrect email or password.",
+ "permission-denied":"Database permission denied. Check Firestore Rules."
  };
-
- return errors[error.code] || error.message;
+ return errors[e.code]||e.message;
 }
 
 // SIGN UP
-document.getElementById("signupBtn")
-.addEventListener("click", async () => {
+$("signupBtn").onclick=async()=>{
+ const name=$("signupName").value.trim();
+ const email=$("signupEmail").value.trim();
+ const password=$("signupPassword").value;
 
- const email = document.getElementById("signupEmail").value.trim();
- const password = document.getElementById("signupPassword").value;
-
- if(!email || !password){
-  showAuthMessage("Enter your email and password.");
+ if(!name||!email||!password){
+  say("authMessage","Please complete all fields.");
   return;
  }
 
  try{
-  showAuthMessage("Creating account...");
-
-  await createUserWithEmailAndPassword(
-   auth,email,password
-  );
-
-  showAuthMessage("Account created successfully!");
-
- }catch(error){
-  showAuthMessage(friendlyError(error));
- }
-});
+  say("authMessage","Creating account...");
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+  await setDoc(doc(db,"users",result.user.uid),{
+   name:name,
+   email:email,
+   followers:0,
+   following:0,
+   createdAt:serverTimestamp()
+  });
+  say("authMessage","Account created successfully!");
+ }catch(e){say("authMessage",errorText(e))}
+};
 
 // LOGIN
-document.getElementById("loginBtn")
-.addEventListener("click", async () => {
-
- const email = document.getElementById("loginEmail").value.trim();
- const password = document.getElementById("loginPassword").value;
-
- if(!email || !password){
-  showAuthMessage("Enter your email and password.");
-  return;
- }
-
+$("loginBtn").onclick=async()=>{
  try{
-  showAuthMessage("Logging in...");
-
+  say("authMessage","Logging in...");
   await signInWithEmailAndPassword(
-   auth,email,password
+   auth,$("loginEmail").value.trim(),
+   $("loginPassword").value
   );
-
-  showAuthMessage("Login successful!");
-
- }catch(error){
-  showAuthMessage(friendlyError(error));
- }
-});
+  say("authMessage","Login successful!");
+ }catch(e){say("authMessage",errorText(e))}
+};
 
 // LOGOUT
-document.getElementById("logoutBtn")
-.addEventListener("click", async () => {
-
+$("logoutBtn").onclick=async()=>{
  try{
   await signOut(auth);
-  showAuthMessage("You have logged out.");
- }catch(error){
-  showAuthMessage(friendlyError(error));
- }
-});
+  say("authMessage","Logged out.");
+ }catch(e){say("authMessage",errorText(e))}
+};
 
-// AUTH STATE
-onAuthStateChanged(auth, user => {
+// ACCOUNT STATE
+onAuthStateChanged(auth,async user=>{
+ const logged=!!user;
+ $("authForms").classList.toggle("hidden",logged);
+ $("loggedIn").classList.toggle("hidden",!logged);
+ $("profile").classList.toggle("hidden",!logged);
+ $("accountStatus").textContent=logged?"Account active":"Not logged in";
+ $("shareBtn").disabled=!logged;
+ $("shareBtn").textContent=logged?"Share Post":"Login to Share";
 
  if(user){
-  status.textContent = "Account active";
-  authForms.classList.add("hidden");
-  loggedIn.classList.remove("hidden");
-
-  shareBtn.disabled = false;
-  shareBtn.textContent = "Share Post";
-
- }else{
-  status.textContent = "You are not logged in.";
-  authForms.classList.remove("hidden");
-  loggedIn.classList.add("hidden");
-
-  shareBtn.disabled = true;
-  shareBtn.textContent = "Login to Share";
+  try{
+   const snap=await getDoc(doc(db,"users",user.uid));
+   const data=snap.exists()?snap.data():{};
+   say("profileName",data.name||"SAALIM S Member");
+   say("profileEmail",user.email||"");
+   say("profileStats",
+    "Followers: "+(data.followers||0)+
+    " • Following: "+(data.following||0));
+  }catch(e){say("authMessage",errorText(e))}
  }
 });
 
 // CREATE POST
-shareBtn.addEventListener("click", async () => {
+$("shareBtn").onclick=async()=>{
+ const user=auth.currentUser;
+ const text=$("postText").value.trim();
+ if(!user||!text)return;
 
- const user = auth.currentUser;
- const value = messageBox.value.trim();
-
- if(!user){
-  postMessage.textContent = "Please login first.";
-  return;
- }
-
- if(!value){
-  postMessage.textContent = "Write something first.";
-  return;
- }
-
- if(value.length > 2000){
-  postMessage.textContent = "Post is too long.";
-  return;
- }
-
- shareBtn.disabled = true;
- postMessage.textContent = "Publishing...";
+ $("shareBtn").disabled=true;
+ say("postMessage","Publishing...");
 
  try{
-
   await addDoc(collection(db,"posts"),{
-   text: value,
-   uid: user.uid,
-   createdAt: serverTimestamp()
+   text:text,
+   uid:user.uid,
+   author:user.displayName||"SAALIM S Member",
+   likes:[],
+   createdAt:serverTimestamp()
   });
+  $("postText").value="";
+  say("postMessage","Post published!");
+ }catch(e){say("postMessage",errorText(e))}
+ finally{$("shareBtn").disabled=!auth.currentUser}
+};
 
-  messageBox.value = "";
-  postMessage.textContent = "Your post was published!";
+// LIKE POST
+async function likePost(postId,likes){
+ const user=auth.currentUser;
+ if(!user){alert("Please login first.");return}
+ try{
+  const postRef=doc(db,"posts",postId);
+  if(likes.includes(user.uid)){
+   await updateDoc(postRef,{likes:arrayRemove(user.uid)});
+  }else{
+   await updateDoc(postRef,{likes:arrayUnion(user.uid)});
+  }
+ }catch(e){alert(errorText(e))}
+}
 
- }catch(error){
+// COMMENT
+async function commentPost(postId,input){
+ const user=auth.currentUser;
+ const text=input.value.trim();
+ if(!user){alert("Please login first.");return}
+ if(!text)return;
 
-  postMessage.textContent =
-   "Post failed: " + error.message;
+ try{
+  await addDoc(collection(db,"posts",postId,"comments"),{
+   uid:user.uid,
+   text:text,
+   createdAt:serverTimestamp()
+  });
+  input.value="";
+  alert("Comment published!");
+ }catch(e){alert(errorText(e))}
+}
 
- }finally{
+// LOAD COMMENTS
+async function showComments(postId,container){
+ try{
+  const q=query(
+   collection(db,"posts",postId,"comments"),
+   orderBy("createdAt","asc"),limit(30)
+  );
+  const snap=await getDocs(q);
+  container.replaceChildren();
 
-  shareBtn.disabled = !auth.currentUser;
-
+  snap.forEach(item=>{
+   const p=document.createElement("p");
+   p.textContent=item.data().text;
+   container.append(p);
+  });
+ }catch(e){
+  container.textContent=errorText(e);
  }
-});
+}
 
-// LOAD POSTS IN REAL TIME
-const postsQuery = query(
+// LOAD POSTS
+const postsQuery=query(
  collection(db,"posts"),
  orderBy("createdAt","desc"),
  limit(50)
 );
 
-onSnapshot(postsQuery, snapshot => {
-
- postsBox.replaceChildren();
+onSnapshot(postsQuery,snapshot=>{
+ const box=$("posts");
+ box.replaceChildren();
 
  if(snapshot.empty){
-  postsBox.textContent =
-   "No posts yet. Be the first to share!";
+  box.textContent="No posts yet. Be the first!";
   return;
  }
 
- snapshot.forEach(documentSnapshot => {
+ snapshot.forEach(item=>{
+  const data=item.data();
+  const likes=Array.isArray(data.likes)?data.likes:[];
+  const post=document.createElement("div");
+  post.className="post";
 
-  const data = documentSnapshot.data();
+  const author=document.createElement("strong");
+  author.textContent=data.author||"SAALIM S Member";
 
-  const post = document.createElement("div");
-  post.className = "post";
+  const content=document.createElement("p");
+  content.textContent=data.text||"";
 
-  const author = document.createElement("strong");
-  author.textContent = "SAALIM S Member";
+  const like=document.createElement("button");
+  like.textContent="♥ Like ("+likes.length+")";
+  like.onclick=()=>likePost(item.id,likes);
 
-  const content = document.createElement("p");
-  content.textContent = data.text || "";
+  const commentInput=document.createElement("input");
+  commentInput.placeholder="Write a comment...";
 
-  post.append(author,content);
-  postsBox.append(post);
+  const commentButton=document.createElement("button");
+  commentButton.textContent="Comment";
+  commentButton.onclick=()=>commentPost(item.id,commentInput);
 
+  const comments=document.createElement("div");
+  comments.className="small";
+
+  const showButton=document.createElement("button");
+  showButton.textContent="View Comments";
+  showButton.onclick=()=>showComments(item.id,comments);
+
+  post.append(author,content,like,commentInput,
+   commentButton,showButton,comments);
+  box.append(post);
  });
-
-}, error => {
-
- postsBox.textContent =
-  "Could not load posts: " + error.message;
-
+},error=>{
+ say("posts",errorText(error));
 });
 
+// SEARCH MEMBERS
+$("searchBtn").onclick=async()=>{
+ const term=$("searchName").value.trim().toLowerCase();
+ const results=$("searchResults");
+ results.textContent="Searching...";
+
+ if(term.length<2){
+  results.textContent="Enter at least 2 letters.";
+  return;
+ }
+
+ try{
+  const snap=await getDocs(query(collection(db,"users"),limit(50)));
+  results.replaceChildren();
+
+  snap.forEach(item=>{
+   const data=item.data();
+   if((data.name||"").toLowerCase().includes(term)){
+    const row=document.createElement("p");
+    row.textContent=(data.name||"Member")+" • "+(data.followers||0)+" followers";
+    results.append(row);
+   }
+  });
+
+  if(!results.children.length)
+   results.textContent="No members found.";
+ }catch(e){results.textContent=errorText(e)}
+};
 </script>
 </body>
 </html>
+
