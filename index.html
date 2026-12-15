@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="om">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1746a2">
 <title>SAALIM S</title>
 
@@ -16,26 +15,40 @@ body{
  color:#172554;
 }
 header{
- background:#1746a2;color:white;
- padding:20px;text-align:center;
+ background:#1746a2;
+ color:white;
+ padding:22px 12px;
+ text-align:center;
 }
 header h1{margin:0;font-size:30px}
 header p{margin:8px 0 0}
-.container{max-width:650px;margin:20px auto;padding:12px}
+.container{
+ max-width:650px;
+ margin:20px auto;
+ padding:12px;
+}
 .card,.post{
- background:white;padding:18px;
- border-radius:14px;margin-bottom:16px;
+ background:white;
+ padding:18px;
+ border-radius:14px;
+ margin-bottom:16px;
  box-shadow:0 3px 12px #0000000c;
 }
 input,textarea,button{
- width:100%;padding:13px;margin:7px 0;
- border-radius:9px;border:1px solid #cbd5e1;
+ width:100%;
+ padding:13px;
+ margin:7px 0;
+ border-radius:9px;
+ border:1px solid #cbd5e1;
  font-size:15px;
 }
-textarea{min-height:90px}
+textarea{min-height:90px;resize:vertical}
 button{
- background:#1746a2;color:white;border:0;
- font-weight:bold;cursor:pointer;
+ background:#1746a2;
+ color:white;
+ border:0;
+ font-weight:bold;
+ cursor:pointer;
 }
 button:disabled{opacity:.5}
 .secondary{background:#64748b}
@@ -45,37 +58,61 @@ button:disabled{opacity:.5}
 .post p{white-space:pre-wrap;line-height:1.5}
 .author{font-weight:bold;color:#1746a2}
 .date{font-size:12px;color:#64748b}
-.actions{display:flex;gap:8px;position:relative}
+.actions{display:flex;gap:8px}
 .actions button{flex:1}
-.reaction-area{position:relative}
+.reaction-area{position:relative;flex:1}
 .reaction-menu{
- display:flex;gap:5px;flex-wrap:wrap;
- background:white;padding:9px;
- border:1px solid #cbd5e1;border-radius:30px;
+ display:flex;
+ gap:5px;
+ flex-wrap:wrap;
+ background:white;
+ padding:9px;
+ border:1px solid #cbd5e1;
+ border-radius:30px;
  box-shadow:0 4px 15px #0002;
- position:absolute;bottom:55px;left:0;
- z-index:5;width:max-content;max-width:100%;
+ position:absolute;
+ bottom:55px;
+ left:0;
+ z-index:5;
+ width:max-content;
+ max-width:100%;
 }
 .reaction-menu button{
- width:auto;margin:0;padding:8px;
- font-size:23px;background:#f1f5f9;
+ width:auto;
+ margin:0;
+ padding:8px;
+ font-size:22px;
+ background:#f1f5f9;
 }
-.reaction-menu button:active{transform:scale(1.2)}
 .comments{
- background:#f1f5f9;padding:10px;
- border-radius:9px;margin-top:10px;
+ background:#f1f5f9;
+ padding:10px;
+ border-radius:9px;
+ margin-top:10px;
 }
-.comment,.reply{
- padding:9px;border-bottom:1px solid #ddd;
+.comment{
+ padding:9px;
+ border-bottom:1px solid #ddd;
  overflow-wrap:anywhere;
 }
 .reply{
  margin:7px 0 7px 18px;
- background:white;border-radius:8px;
+ padding:9px;
+ background:white;
+ border-radius:8px;
+ overflow-wrap:anywhere;
 }
 .reply-area{padding:8px}
-#status{text-align:center;color:#1746a2;padding:8px}
-footer{text-align:center;padding:20px;color:#64748b}
+#status{
+ text-align:center;
+ color:#1746a2;
+ padding:8px;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#64748b;
+}
 </style>
 </head>
 
@@ -89,22 +126,38 @@ footer{text-align:center;padding:20px;color:#64748b}
 <div class="container">
 
 <div class="card" id="authCard">
+
 <h2 id="authTitle">Create Account</h2>
 
 <form id="signupForm">
-<input id="name" placeholder="Your full name" maxlength="40" required>
-<input id="signupEmail" type="email" placeholder="Email address" required>
-<input id="signupPassword" type="password" placeholder="Password (at least 6 characters)" minlength="6" required>
+<input id="name" placeholder="Your full name"
+maxlength="40" required>
+
+<input id="signupEmail" type="email"
+placeholder="Email address" required>
+
+<input id="signupPassword" type="password"
+placeholder="Password (at least 6 characters)"
+minlength="6" required>
+
 <button type="submit">Create Account</button>
 </form>
 
 <form id="loginForm" class="hidden">
-<input id="loginEmail" type="email" placeholder="Email address" required>
-<input id="loginPassword" type="password" placeholder="Password" required>
+
+<input id="loginEmail" type="email"
+placeholder="Email address" required>
+
+<input id="loginPassword" type="password"
+placeholder="Password" required>
+
 <button type="submit">Login</button>
 </form>
 
-<button class="secondary" id="switchAuth">Already have an account? Login</button>
+<button class="secondary" id="switchAuth">
+Already have an account? Login
+</button>
+
 </div>
 
 <div class="card hidden" id="userCard">
@@ -115,18 +168,26 @@ footer{text-align:center;padding:20px;color:#64748b}
 
 <div class="card">
 <h2>Share a Post</h2>
+
 <textarea id="message" maxlength="2000"
 placeholder="What would you like to share?"></textarea>
-<button id="shareBtn" disabled>Login to Share</button>
+
+<button id="shareBtn" disabled>
+Login to Share
+</button>
 </div>
 
 <div id="status">Loading SAALIM S...</div>
+
 <h2>Latest Posts</h2>
+
 <div id="posts"></div>
 
 </div>
 
-<footer>© 2026 SAALIM S • Connect with the world</footer>
+<footer>
+© 2026 SAALIM S • Connect with the world
+</footer>
 
 <script type="module">
 
@@ -134,16 +195,29 @@ import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
- getAuth,createUserWithEmailAndPassword,
- signInWithEmailAndPassword,signOut,
- onAuthStateChanged,updateProfile
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged,
+ updateProfile
+}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 import {
- getFirestore,collection,addDoc,query,orderBy,
- onSnapshot,serverTimestamp,doc,setDoc,deleteDoc,
+ getFirestore,
+ collection,
+ addDoc,
+ query,
+ orderBy,
+ onSnapshot,
+ serverTimestamp,
+ doc,
+ setDoc,
+ deleteDoc,
  getDoc
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 // FIREBASE CONFIG
 
@@ -160,6 +234,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
 const $ = id => document.getElementById(id);
 
 let currentUser = null;
@@ -178,12 +253,21 @@ function status(message){
 }
 
 function showError(error){
+ console.error(error);
  alert(error.message || "Something went wrong.");
+}
+
+function make(tag,className,text){
+ const el = document.createElement(tag);
+ if(className) el.className = className;
+ if(text !== undefined) el.textContent = text;
+ return el;
 }
 
 // AUTH SWITCH
 
 $("switchAuth").addEventListener("click",()=>{
+
  showingLogin = !showingLogin;
 
  $("signupForm").classList.toggle("hidden",showingLogin);
@@ -196,11 +280,13 @@ $("switchAuth").addEventListener("click",()=>{
  showingLogin
  ? "New here? Create Account"
  : "Already have an account? Login";
+
 });
 
 // SIGNUP
 
 $("signupForm").addEventListener("submit",async e=>{
+
  e.preventDefault();
 
  const name = $("name").value.trim();
@@ -208,28 +294,35 @@ $("signupForm").addEventListener("submit",async e=>{
  if(!name) return alert("Enter your name.");
 
  try{
+
   const result = await createUserWithEmailAndPassword(
    auth,
    $("signupEmail").value.trim(),
    $("signupPassword").value
   );
 
-  await updateProfile(result.user,{displayName:name});
+  await updateProfile(result.user,{
+   displayName:name
+  });
 
   $("signupForm").reset();
+
   alert("Welcome to SAALIM S!");
 
  }catch(error){
   showError(error);
  }
+
 });
 
 // LOGIN
 
 $("loginForm").addEventListener("submit",async e=>{
+
  e.preventDefault();
 
  try{
+
   await signInWithEmailAndPassword(
    auth,
    $("loginEmail").value.trim(),
@@ -241,27 +334,32 @@ $("loginForm").addEventListener("submit",async e=>{
  }catch(error){
   showError(error);
  }
+
 });
 
 // LOGOUT
 
 $("logoutBtn").addEventListener("click",async()=>{
+
  try{
   await signOut(auth);
  }catch(error){
   showError(error);
  }
+
 });
 
 // AUTH STATE
 
 onAuthStateChanged(auth,user=>{
+
  currentUser = user;
 
  $("authCard").classList.toggle("hidden",!!user);
  $("userCard").classList.toggle("hidden",!user);
 
  $("shareBtn").disabled = !user;
+
  $("shareBtn").textContent =
  user ? "Share Post" : "Login to Share";
 
@@ -269,19 +367,27 @@ onAuthStateChanged(auth,user=>{
   $("welcome").textContent =
    "Welcome, " + (user.displayName || "Member");
  }
+
 });
 
 // SHARE POST
 
 $("shareBtn").addEventListener("click",async()=>{
- if(!currentUser) return alert("Please login first.");
+
+ if(!currentUser){
+  return alert("Please login first.");
+ }
 
  const text = $("message").value.trim();
- if(!text) return alert("Write something first.");
+
+ if(!text){
+  return alert("Write something first.");
+ }
 
  $("shareBtn").disabled = true;
 
  try{
+
   await addDoc(collection(db,"posts"),{
    text,
    uid:currentUser.uid,
@@ -296,23 +402,15 @@ $("shareBtn").addEventListener("click",async()=>{
  }finally{
   $("shareBtn").disabled = !currentUser;
  }
+
 });
 
-// HTML ELEMENT HELPER
-
-function make(tag,className,text){
- const el = document.createElement(tag);
- if(className) el.className = className;
- if(text !== undefined) el.textContent = text;
- return el;
-}
-
-// REACTION UPDATE
+// REACTIONS
 
 async function chooseReaction(postId,reaction){
+
  if(!currentUser){
-  alert("Login to react.");
-  return;
+  return alert("Login to react.");
  }
 
  const ref = doc(
@@ -320,6 +418,7 @@ async function chooseReaction(postId,reaction){
  );
 
  try{
+
   const existing = await getDoc(ref);
 
   if(existing.exists() &&
@@ -331,374 +430,526 @@ async function chooseReaction(postId,reaction){
 
    await setDoc(ref,{
     uid:currentUser.uid,
-    reaction:reaction,
+    reaction,
     createdAt:serverTimestamp()
    });
+
   }
 
  }catch(error){
   showError(error);
  }
+
 }
 
-// DISPLAY POSTS
+// LIVE POSTS
 
 const postsQuery = query(
  collection(db,"posts"),
  orderBy("createdAt","desc")
 );
 
-onSnapshot(postsQuery,snapshot=>{
+let postUnsubscribe = null;
+let postChildUnsubs = [];
 
- const box = $("posts");
- box.replaceChildren();
+function clearPostListeners(){
 
- if(snapshot.empty){
-  box.textContent = "No posts yet. Be the first to share!";
-  status("SAALIM S is ready!");
-  return;
- }
+ postChildUnsubs.forEach(unsub=>unsub());
+ postChildUnsubs = [];
 
- snapshot.forEach(postDoc=>{
+}
 
-  const postId = postDoc.id;
-  const data = postDoc.data();
+function listenToPosts(){
 
-  const post = make("div","post");
+ if(postUnsubscribe) postUnsubscribe();
 
-  post.append(
-   make("div","author",data.author || "SAALIM S Member"),
-   make("div","date",
-    data.createdAt
-     ? data.createdAt.toDate().toLocaleString()
-     : "Just now"
-   ),
-   make("p","",data.text || "")
-  );
+ postUnsubscribe = onSnapshot(
+  postsQuery,
+  snapshot=>{
 
-  const actions = make("div","actions");
-  const reactionArea = make("div","reaction-area");
-  const likeBtn = make("button","","👍 Like");
-  const commentBtn = make("button","secondary","💬 Comments");
+   clearPostListeners();
 
-  const menu = make("div","reaction-menu hidden");
+   const box = $("posts");
+   box.replaceChildren();
 
-  // REACTION OPTIONS
-
-  Object.entries(reactions).forEach(([name,emoji])=>{
-
-   const option = make("button","",emoji);
-   option.type = "button";
-   option.title = name;
-
-   option.addEventListener("click",()=>{
-    chooseReaction(postId,name);
-    menu.classList.add("hidden");
-   });
-
-   menu.append(option);
-  });
-
-  reactionArea.append(likeBtn,menu);
-  actions.append(reactionArea,commentBtn);
-  post.append(actions);
-
-  // LONG PRESS TO SHOW REACTIONS
-
-  let pressTimer = null;
-  let longPressed = false;
-
-  likeBtn.addEventListener("pointerdown",()=>{
-   longPressed = false;
-
-   pressTimer = setTimeout(()=>{
-    longPressed = true;
-    menu.classList.remove("hidden");
-   },500);
-  });
-
-  function cancelPress(){
-   clearTimeout(pressTimer);
-  }
-
-  likeBtn.addEventListener("pointerup",cancelPress);
-  likeBtn.addEventListener("pointerleave",cancelPress);
-  likeBtn.addEventListener("pointercancel",cancelPress);
-
-  likeBtn.addEventListener("contextmenu",e=>{
-   e.preventDefault();
-   menu.classList.remove("hidden");
-  });
-
-  likeBtn.addEventListener("click",()=>{
-   if(longPressed){
-    longPressed = false;
+   if(snapshot.empty){
+    box.textContent =
+     "No posts yet. Be the first to share!";
+    status("SAALIM S is ready!");
     return;
    }
 
-   menu.classList.add("hidden");
-   chooseReaction(postId,"Like");
-  });
+   snapshot.forEach(postDoc=>{
 
-  // CLOSE MENU
+    const postId = postDoc.id;
+    const data = postDoc.data();
 
-  document.addEventListener("click",e=>{
-   if(!reactionArea.contains(e.target)){
-    menu.classList.add("hidden");
-   }
-  });
+    const post = make("div","post");
 
-  // LIVE REACTION COUNTS
+    post.append(
+     make("div","author",
+      data.author || "SAALIM S Member"
+     ),
 
-  const likesQuery = collection(
-   db,"posts",postId,"likes"
-  );
+     make("div","date",
+      data.createdAt
+       ? data.createdAt.toDate().toLocaleString()
+       : "Just now"
+     ),
 
-  onSnapshot(likesQuery,likes=>{
+     make("p","",data.text || "")
+    );
 
-   const counts = {
-    Like:0,Love:0,Care:0,Sad:0,Angry:0
-   };
+    // DELETE OWN POST
 
-   let myReaction = null;
+    if(currentUser && data.uid === currentUser.uid){
 
-   likes.forEach(d=>{
-    const r = d.data().reaction || "Like";
+     const deleteBtn = make(
+      "button",
+      "danger",
+      "Delete Post"
+     );
 
-    if(counts[r] !== undefined){
-     counts[r]++;
-    }
+     deleteBtn.addEventListener("click",async()=>{
 
-    if(currentUser && d.id === currentUser.uid){
-     myReaction = r;
-    }
-   });
-
-   const total = likes.size;
-   const emoji = reactions[myReaction] || "👍";
-
-   likeBtn.textContent =
-    emoji + " " + (myReaction || "Like") +
-    " (" + total + ")";
-
-   const summary = Object.entries(counts)
-    .filter(([name,count])=>count>0)
-    .map(([name,count])=>reactions[name]+" "+count)
-    .join("  ");
-
-   reactionSummary.textContent = summary;
-
-  },error=>{
-   likeBtn.textContent = "👍 Like";
-  });
-
-  const reactionSummary = make("div","date","");
-  post.append(reactionSummary);
-
-  // COMMENTS
-
-  const commentsArea = make("div","comments hidden");
-  post.append(commentsArea);
-
-  let commentsUnsubscribe = null;
-
-  commentBtn.addEventListener("click",()=>{
-   commentsArea.classList.toggle("hidden");
-
-   if(commentsUnsubscribe) return;
-
-   commentsUnsubscribe = onSnapshot(
-    query(
-     collection(db,"posts",postId,"comments"),
-     orderBy("createdAt","asc")
-    ),
-
-    commentsSnapshot=>{
-
-     commentsArea.replaceChildren();
-
-     commentsSnapshot.forEach(commentDoc=>{
-
-      const commentId = commentDoc.id;
-      const d = commentDoc.data();
-
-      const item = make("div","comment");
-
-      item.append(
-       make("strong","author",d.author || "Member"),
-       make("p","",d.text || "")
-      );
-
-      // REPLY AREA
-
-      const replyToggle = make("button","secondary","↩️ Reply");
-      const replyArea = make("div","reply-area hidden");
-      const replyList = make("div","");
-
-      const replyInput = make("input","");
-      replyInput.placeholder = "Write your reply...";
-      replyInput.maxLength = 500;
-
-      const replySend = make("button","","Send Reply");
-
-      replyArea.append(replyList);
-
-      if(currentUser){
-       replyArea.append(replyInput,replySend);
-      }else{
-       replyArea.append(
-        make("p","","Login to write a reply.")
-       );
-      }
-
-      item.append(replyToggle,replyArea);
-
-      replyToggle.addEventListener("click",()=>{
-       replyArea.classList.toggle("hidden");
-      });
-
-      // REPLIES LIVE
-
-      onSnapshot(
-       query(
-        collection(
-         db,"posts",postId,
-         "comments",commentId,"replies"
-        ),
-        orderBy("createdAt","asc")
-       ),
-
-       repliesSnapshot=>{
-
-        replyList.replaceChildren();
-
-        repliesSnapshot.forEach(replyDoc=>{
-
-         const r = replyDoc.data();
-         const reply = make("div","reply");
-
-         reply.append(
-          make("strong","author",r.author || "Member"),
-          make("p","",r.text || "")
-         );
-
-         replyList.append(reply);
-        });
-
-        if(repliesSnapshot.empty){
-         replyList.append(
-          make("p","date","No replies yet.")
-         );
-        }
-       },
-
-       error=>{
-        replyList.textContent =
-         "Could not load replies: " + error.message;
-       }
-      );
-
-      // SEND REPLY
-
-      replySend.addEventListener("click",async()=>{
-
-       if(!currentUser) return alert("Login to reply.");
-
-       const text = replyInput.value.trim();
-       if(!text) return;
-
-       replySend.disabled = true;
-
-       try{
-        await addDoc(
-         collection(
-          db,"posts",postId,
-          "comments",commentId,"replies"
-         ),
-         {
-          text,
-          uid:currentUser.uid,
-          author:currentUser.displayName || "Member",
-          createdAt:serverTimestamp()
-         }
-        );
-
-        replyInput.value = "";
-
-       }catch(error){
-        showError(error);
-       }finally{
-        replySend.disabled = false;
-       }
-      });
-
-      commentsArea.append(item);
-     });
-
-     if(commentsSnapshot.empty){
-      commentsArea.append(
-       make("p","","No comments yet.")
-      );
-     }
-
-     // COMMENT FORM
-
-     const commentInput = make("input","");
-     commentInput.placeholder = "Write a comment...";
-     commentInput.maxLength = 500;
-
-     const sendComment = make("button","","Send Comment");
-
-     commentsArea.append(commentInput,sendComment);
-
-     sendComment.addEventListener("click",async()=>{
-
-      if(!currentUser) return alert("Login to comment.");
-
-      const text = commentInput.value.trim();
-      if(!text) return;
-
-      sendComment.disabled = true;
+      if(!confirm("Delete this post?")) return;
 
       try{
-       await addDoc(
-        collection(db,"posts",postId,"comments"),
-        {
-         text,
-         uid:currentUser.uid,
-         author:currentUser.displayName || "Member",
-         createdAt:serverTimestamp()
-        }
-       );
-
-       commentInput.value = "";
-
+       await deleteDoc(doc(db,"posts",postId));
       }catch(error){
        showError(error);
-      }finally{
-       sendComment.disabled = false;
       }
+
      });
 
-    },
-
-    error=>{
-     commentsArea.textContent =
-      "Could not load comments: " + error.message;
+     post.append(deleteBtn);
     }
-   );
-  });
 
-  box.append(post);
+    // ACTIONS
 
- });
+    const actions = make("div","actions");
 
- status("SAALIM S is ready!");
+    const reactionArea = make("div","reaction-area");
 
-},error=>{
- status("Could not load posts: " + error.message);
-});
+    const likeBtn = make("button","","👍 Like");
+
+    const commentBtn = make(
+     "button",
+     "secondary",
+     "💬 Comments"
+    );
+
+    const menu = make("div","reaction-menu hidden");
+
+    Object.entries(reactions).forEach(([name,emoji])=>{
+
+     const option = make("button","",emoji);
+
+     option.type = "button";
+     option.title = name;
+
+     option.addEventListener("click",()=>{
+      chooseReaction(postId,name);
+      menu.classList.add("hidden");
+     });
+
+     menu.append(option);
+
+    });
+
+    reactionArea.append(likeBtn,menu);
+
+    actions.append(reactionArea,commentBtn);
+
+    post.append(actions);
+
+    // LONG PRESS
+
+    let pressTimer = null;
+    let longPressed = false;
+
+    likeBtn.addEventListener("pointerdown",()=>{
+
+     longPressed = false;
+
+     pressTimer = setTimeout(()=>{
+      longPressed = true;
+      menu.classList.remove("hidden");
+     },500);
+
+    });
+
+    function cancelPress(){
+     clearTimeout(pressTimer);
+    }
+
+    likeBtn.addEventListener("pointerup",cancelPress);
+    likeBtn.addEventListener("pointerleave",cancelPress);
+    likeBtn.addEventListener("pointercancel",cancelPress);
+
+    likeBtn.addEventListener("contextmenu",e=>{
+     e.preventDefault();
+     menu.classList.remove("hidden");
+    });
+
+    likeBtn.addEventListener("click",()=>{
+
+     if(longPressed){
+      longPressed = false;
+      return;
+     }
+
+     menu.classList.add("hidden");
+     chooseReaction(postId,"Like");
+
+    });
+
+    // REACTION COUNTS
+
+    const reactionSummary = make("div","date","");
+
+    post.append(reactionSummary);
+
+    const likesUnsub = onSnapshot(
+     collection(db,"posts",postId,"likes"),
+
+     likes=>{
+
+      const counts = {
+       Like:0,
+       Love:0,
+       Care:0,
+       Sad:0,
+       Angry:0
+      };
+
+      let myReaction = null;
+
+      likes.forEach(d=>{
+
+       const r = d.data().reaction || "Like";
+
+       if(counts[r] !== undefined){
+        counts[r]++;
+       }
+
+       if(currentUser && d.id === currentUser.uid){
+        myReaction = r;
+       }
+
+      });
+
+      const emoji = reactions[myReaction] || "👍";
+
+      likeBtn.textContent =
+       emoji + " " + (myReaction || "Like") +
+       " (" + likes.size + ")";
+
+      reactionSummary.textContent =
+       Object.entries(counts)
+        .filter(([name,count])=>count>0)
+        .map(([name,count])=>reactions[name]+" "+count)
+        .join("  ");
+
+     },
+
+     error=>{
+      console.error(error);
+     }
+    );
+
+    postChildUnsubs.push(likesUnsub);
+
+    // COMMENTS AREA
+
+    const commentsArea = make("div","comments hidden");
+
+    post.append(commentsArea);
+
+    let commentsUnsub = null;
+    let replyUnsubs = [];
+
+    function clearReplyListeners(){
+
+     replyUnsubs.forEach(unsub=>unsub());
+     replyUnsubs = [];
+
+    }
+
+    commentBtn.addEventListener("click",()=>{
+
+     commentsArea.classList.toggle("hidden");
+
+     if(commentsUnsub) return;
+
+     commentsUnsub = onSnapshot(
+
+      query(
+       collection(db,"posts",postId,"comments"),
+       orderBy("createdAt","asc")
+      ),
+
+      commentsSnapshot=>{
+
+       clearReplyListeners();
+
+       commentsArea.replaceChildren();
+
+       commentsSnapshot.forEach(commentDoc=>{
+
+        const commentId = commentDoc.id;
+        const d = commentDoc.data();
+
+        const item = make("div","comment");
+
+        item.append(
+         make("strong","author",
+          d.author || "Member"
+         ),
+
+         make("p","",d.text || "")
+        );
+
+        // REPLY
+
+        const replyToggle = make(
+         "button",
+         "secondary",
+         "↩️ Reply"
+        );
+
+        const replyArea = make("div","reply-area hidden");
+
+        const replyList = make("div","");
+
+        replyArea.append(replyList);
+
+        if(currentUser){
+
+         const replyInput = make("input","");
+         replyInput.placeholder = "Write your reply...";
+         replyInput.maxLength = 500;
+
+         const replySend = make(
+          "button",
+          "",
+          "Send Reply"
+         );
+
+         replyArea.append(replyInput,replySend);
+
+         replySend.addEventListener("click",async()=>{
+
+          if(!currentUser) return;
+
+          const text = replyInput.value.trim();
+
+          if(!text) return;
+
+          replySend.disabled = true;
+
+          try{
+
+           await addDoc(
+            collection(
+             db,
+             "posts",postId,
+             "comments",commentId,
+             "replies"
+            ),
+            {
+             text,
+             uid:currentUser.uid,
+             author:currentUser.displayName || "Member",
+             createdAt:serverTimestamp()
+            }
+           );
+
+           replyInput.value = "";
+
+          }catch(error){
+           showError(error);
+          }finally{
+           replySend.disabled = false;
+          }
+
+         });
+
+        }else{
+
+         replyArea.append(
+          make("p","","Login to write a reply.")
+         );
+
+        }
+
+        item.append(replyToggle,replyArea);
+
+        replyToggle.addEventListener("click",()=>{
+         replyArea.classList.toggle("hidden");
+        });
+
+        // LIVE REPLIES
+
+        const replyUnsub = onSnapshot(
+
+         query(
+          collection(
+           db,
+           "posts",postId,
+           "comments",commentId,
+           "replies"
+          ),
+          orderBy("createdAt","asc")
+         ),
+
+         repliesSnapshot=>{
+
+          replyList.replaceChildren();
+
+          repliesSnapshot.forEach(replyDoc=>{
+
+           const r = replyDoc.data();
+
+           const reply = make("div","reply");
+
+           reply.append(
+            make("strong","author",
+             r.author || "Member"
+            ),
+
+            make("p","",r.text || "")
+           );
+
+           replyList.append(reply);
+
+          });
+
+          if(repliesSnapshot.empty){
+
+           replyList.append(
+            make("p","date","No replies yet.")
+           );
+
+          }
+
+         },
+
+         error=>{
+          replyList.textContent =
+           "Could not load replies: " + error.message;
+         }
+
+        );
+
+        replyUnsubs.push(replyUnsub);
+
+        commentsArea.append(item);
+
+       });
+
+       if(commentsSnapshot.empty){
+
+        commentsArea.append(
+         make("p","","No comments yet.")
+        );
+
+       }
+
+       // COMMENT FORM
+
+       if(currentUser){
+
+        const commentInput = make("input","");
+
+        commentInput.placeholder = "Write a comment...";
+        commentInput.maxLength = 500;
+
+        const sendComment = make(
+         "button",
+         "",
+         "Send Comment"
+        );
+
+        commentsArea.append(commentInput,sendComment);
+
+        sendComment.addEventListener("click",async()=>{
+
+         if(!currentUser) return;
+
+         const text = commentInput.value.trim();
+
+         if(!text) return;
+
+         sendComment.disabled = true;
+
+         try{
+
+          await addDoc(
+           collection(db,"posts",postId,"comments"),
+           {
+            text,
+            uid:currentUser.uid,
+            author:currentUser.displayName || "Member",
+            createdAt:serverTimestamp()
+           }
+          );
+
+          commentInput.value = "";
+
+         }catch(error){
+          showError(error);
+         }finally{
+          sendComment.disabled = false;
+         }
+
+        });
+
+       }else{
+
+        commentsArea.append(
+         make("p","","Login to write a comment.")
+        );
+
+       }
+
+      },
+
+      error=>{
+       commentsArea.textContent =
+        "Could not load comments: " + error.message;
+      }
+
+     );
+
+     postChildUnsubs.push(()=>{
+
+      if(commentsUnsub) commentsUnsub();
+
+      clearReplyListeners();
+
+     });
+
+    });
+
+    box.append(post);
+
+   });
+
+   status("SAALIM S is ready!");
+
+  },
+
+  error=>{
+   status("Could not load posts: " + error.message);
+  }
+
+ );
+
+}
+
+listenToPosts();
 
 </script>
 </body>
-</html>
+ </html>
