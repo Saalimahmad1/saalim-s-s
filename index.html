@@ -1,234 +1,192 @@
-
 <!DOCTYPE html>
 <html lang="om">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#15803d">
+<meta name="theme-color" content="#1877f2">
 <title>SAALIM S</title>
-
 <style>
+:root{--blue:#1877f2;--blue-dark:#0866d6;--bg:#f0f2f5;--text:#1c1e21;--muted:#65676b;--line:#e4e6eb;--white:#fff}
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f0fdf4;
- color:#172554;
-}
-header{
- background:#15803d;
- color:white;
- padding:14px 5%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
- position:sticky;
- top:0;
- z-index:10;
- box-shadow:0 2px 8px #0002;
-}
-.logo{font-size:25px;font-weight:bold}
-header a{color:white;text-decoration:none;font-weight:bold}
-nav{display:flex;gap:16px;flex-wrap:wrap}
-main{
- max-width:1100px;
- margin:22px auto;
- padding:0 14px;
- display:grid;
- grid-template-columns:220px minmax(0,1fr) 220px;
- gap:18px;
-}
-.panel,.card{
- background:white;
- border-radius:12px;
- padding:16px;
- margin-bottom:16px;
- box-shadow:0 2px 10px #0000000d;
-}
-h2,h3{margin-top:0}
-h2{color:#15803d}
-input,textarea{
- width:100%;
- padding:12px;
- border:1px solid #cbd5e1;
- border-radius:8px;
- margin:6px 0 10px;
- font:inherit;
-}
-textarea{resize:vertical;min-height:90px}
-button{
- border:0;
- background:#15803d;
- color:white;
- padding:10px 14px;
- border-radius:8px;
- cursor:pointer;
- font-weight:bold;
-}
-button:hover{background:#166534}
-button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:#e2e8f0;color:#172554}
-.danger{background:#dc2626}
-.small{font-size:12px;color:#64748b}
-.muted{color:#64748b}
-.post-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
-}
-.post-text{white-space:pre-wrap;overflow-wrap:anywhere}
-.actions{
- display:flex;
- flex-wrap:wrap;
- gap:7px;
- margin:12px 0;
-}
-.actions button{font-size:13px;padding:8px 10px}
-.comment{
- background:#f0fdf4;
- padding:10px;
- border-radius:9px;
- margin:8px 0;
- overflow-wrap:anywhere;
-}
-.reply{
- margin:8px 0 8px 20px;
- background:#f8fafc;
- padding:9px;
- border-radius:8px;
-}
-#status{color:#15803d;font-size:14px;margin:8px 0}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+button,input,textarea{font:inherit}
+button{border:0;cursor:pointer;font-weight:700;border-radius:8px;padding:10px 14px;background:var(--blue);color:#fff}
+button:hover{background:var(--blue-dark)}
+button:disabled{opacity:.55;cursor:not-allowed}
+a{color:inherit;text-decoration:none}
+.topbar{height:64px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 4%;position:sticky;top:0;z-index:20;box-shadow:0 1px 3px #00000016}
+.brand{font-size:27px;font-weight:800;letter-spacing:-1px;color:var(--blue);white-space:nowrap}
+.search-wrap{flex:1;max-width:360px;position:relative}
+.search-wrap input{width:100%;border:0;border-radius:24px;background:var(--bg);padding:12px 16px 12px 40px;outline:none}
+.search-icon{position:absolute;left:14px;top:11px;color:var(--muted)}
+.topnav{display:flex;align-items:center;gap:8px}
+.topnav a{padding:11px 16px;border-radius:9px;color:var(--muted);font-weight:700}
+.topnav a:hover,.topnav a.active{color:var(--blue);background:#e7f3ff}
+main{max-width:1280px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:245px minmax(0,620px) 285px;gap:22px;align-items:start}
+.panel,.card{background:var(--white);border-radius:12px;box-shadow:0 1px 2px #00000012;margin-bottom:16px}
+.panel{padding:17px}
+.card{padding:16px}
+.left,.right{position:sticky;top:82px}
+.side-link{display:flex;align-items:center;gap:12px;padding:11px 9px;border-radius:9px;font-weight:700;color:#343a40}
+.side-link:hover{background:#e4e6eb}
+.side-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e7f3ff;color:var(--blue);font-weight:800}
+h2{font-size:20px;margin:0 0 14px}
+h3{font-size:16px;margin:0 0 12px}
+.muted,.small{color:var(--muted)}
+.small{font-size:12px}
+.profile-chip{display:flex;align-items:center;gap:10px;font-weight:700}
+.avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#dbeafe;color:#1456a0;display:grid;place-items:center;font-weight:800;font-size:16px}
+.avatar.large{width:48px;height:48px;flex-basis:48px}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:9px;margin:6px 0 10px;background:#fff;outline:none}
+input:focus,textarea:focus{border-color:#8bb9f7;box-shadow:0 0 0 2px #e7f3ff}
+textarea{resize:vertical;min-height:88px}
+.secondary{background:#e7f3ff;color:var(--blue)}
+.secondary:hover{background:#dbeafe}
+.danger{background:#e53935}
+.danger:hover{background:#c62828}
 .hidden{display:none!important}
-.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.auth-actions button{width:100%}
-footer{text-align:center;padding:25px;color:#64748b}
-@media(max-width:850px){
- main{grid-template-columns:1fr}
+#accountStatus{font-size:13px;color:var(--muted)}
+#welcome{overflow-wrap:anywhere}
+#authMessage{font-size:13px;color:var(--blue)}
+#status{font-size:13px;color:var(--blue);margin:8px 0 0}
+.create-row{display:flex;gap:11px;align-items:flex-start}
+.create-row textarea{border:0;background:var(--bg);border-radius:22px;padding:13px 17px;min-height:48px;margin:0}
+.create-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.primary-wide{width:100%}
+.post-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.post-author{display:flex;align-items:center;gap:10px;min-width:0}
+.post-author strong{overflow-wrap:anywhere}
+.post-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;margin:15px 0}
+.post-stats{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.actions button{font-size:13px;padding:9px 12px;flex:1;background:#f0f2f5;color:#4b4f56}
+.actions button:hover{background:#e4e6eb}
+.actions button.selected{background:#e7f3ff;color:var(--blue)}
+.comment{background:#f0f2f5;padding:10px 12px;border-radius:13px;margin:8px 0;overflow-wrap:anywhere}
+.reply{margin:8px 0 8px 20px;background:#fff;padding:9px 11px;border-radius:10px}
+.comment p,.reply p{margin:6px 0}
+.comment-compose{display:flex;gap:8px;align-items:center}
+.comment-compose input{border:0;background:#f0f2f5;border-radius:22px;margin:8px 0}
+.comment-compose button{white-space:nowrap}
+.right-note{line-height:1.5;font-size:14px}
+#posts>.panel{text-align:center;color:var(--muted)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+.mobile-nav{display:none}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:1050px){main{grid-template-columns:205px minmax(0,1fr)}.right{display:none}}
+@media(max-width:700px){
+ .topbar{height:58px;padding:0 12px;gap:9px}
+ .brand{font-size:22px}
+ .search-wrap{max-width:none}
+ .topnav{display:none}
+ main{display:block;margin:12px auto;padding:0 10px}
  .left,.right{display:none}
- header{padding:12px}
- nav{gap:9px}
-}
-@media(max-width:480px){
- .logo{font-size:20px}
- nav a{font-size:13px}
- .panel,.card{padding:12px}
+ .panel,.card{border-radius:10px;padding:13px}
+ .mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+ .mobile-nav a{font-size:11px;color:var(--muted);font-weight:700;text-align:center;min-width:52px}
+ .mobile-nav span{display:block;font-size:19px;margin-bottom:2px}
+ body{padding-bottom:65px}
 }
 </style>
 </head>
-
 <body>
-
-<header>
- <div class="logo">SAALIM S</div>
- <nav>
-  <a href="#home">Mana</a>
-  <a href="#account">Account</a>
+<header class="topbar">
+ <a class="brand" href="#home">SAALIM S</a>
+ <div class="search-wrap">
+  <span class="search-icon">⌕</span>
+  <input id="searchPosts" type="search" placeholder="Post barbaadi..." aria-label="Post barbaadi">
+ </div>
+ <nav class="topnav">
+  <a class="active" href="#home">Mana</a>
   <a href="#create">Post</a>
+  <a href="#account">Account</a>
  </nav>
 </header>
 
 <main id="home">
-
  <aside class="left">
   <div class="panel">
-   <h3>SAALIM S</h3>
-   <p>Fuula hawaasaa kee.</p>
-   <p><a href="#account">Seeni / Galmaa'i</a></p>
-   <p><a href="#create">Post haaraa</a></p>
+   <div class="profile-chip"><div class="avatar">S</div><span>SAALIM S</span></div>
+   <hr>
+   <a class="side-link" href="#home"><span class="side-icon">⌂</span> Mana</a>
+   <a class="side-link" href="#account"><span class="side-icon">●</span> Account</a>
+   <a class="side-link" href="#create"><span class="side-icon">＋</span> Post haaraa</a>
+   <a class="side-link" href="#posts"><span class="side-icon">▤</span> Postoota</a>
   </div>
  </aside>
 
  <section class="center">
-
   <div class="panel" id="account">
    <h2>Account kee</h2>
    <p id="accountStatus">Account kee ilaalaa jirra...</p>
-
    <div id="authForms">
     <h3>Account haaraa uumi</h3>
-    <input id="signupEmail" type="email"
-      placeholder="Email kee">
-    <input id="signupPassword" type="password"
-      placeholder="Password (yoo xiqqaate 6)">
-    <button id="signupBtn">Galmaa'i</button>
-
+    <input id="signupEmail" type="email" placeholder="Email kee" autocomplete="email">
+    <input id="signupPassword" type="password" placeholder="Password (yoo xiqqaate 6)" autocomplete="new-password">
+    <button id="signupBtn" class="primary-wide">Galmaa'i</button>
     <hr>
-
     <h3>Seeni</h3>
-    <input id="loginEmail" type="email"
-      placeholder="Email kee">
-    <input id="loginPassword" type="password"
-      placeholder="Password">
-    <button id="loginBtn">Seeni</button>
+    <input id="loginEmail" type="email" placeholder="Email kee" autocomplete="email">
+    <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+    <button id="loginBtn" class="primary-wide">Seeni</button>
    </div>
-
    <div id="loggedIn" class="hidden">
     <p id="welcome"></p>
     <button id="logoutBtn" class="danger">Ba'i</button>
    </div>
-
    <p id="authMessage"></p>
   </div>
 
   <div class="panel" id="create">
-   <h2>Post haaraa</h2>
-   <textarea id="message"
-    placeholder="Maal yaada kee qooduu barbaadda?"></textarea>
-   <button id="shareBtn">Post godhi</button>
+   <h2>Yaada kee qoodi</h2>
+   <div class="create-row">
+    <div class="avatar">S</div>
+    <textarea id="message" placeholder="Maal yaada kee qooduu barbaadda?"></textarea>
+   </div>
+   <div class="create-bottom">
+    <span class="small">Hawaasa SAALIM S waliin qoodi</span>
+    <button id="shareBtn">Post godhi</button>
+   </div>
    <p id="status"></p>
   </div>
 
-  <h2>Postoota haaraa</h2>
-  <div id="posts">
-   <p>Postoota fe'aa jirra...</p>
-  </div>
-
+  <h2 id="feedHeading">Postoota haaraa</h2>
+  <div id="posts"><p class="muted">Postoota fe'aa jirra...</p></div>
  </section>
 
  <aside class="right">
   <div class="panel">
    <h3>Baga nagaan dhuftan!</h3>
-   <p>SAALIM S irratti yaada kee qoodadhu, namoota biroo waliin haasa'i.</p>
+   <p class="right-note">SAALIM S irratti yaada kee qoodadhu, namoota biroo waliin haasa'i.</p>
   </div>
   <div class="panel">
-   <h3>Odeeffannoo</h3>
-   <p class="small">SAALIM S — Hawaasa keenya.</p>
+   <h3>Waa'ee SAALIM S</h3>
+   <p class="right-note muted">Hawaasa keenya. Wal qunnami, yaada qoodi, walii gargaaraa.</p>
+   <p class="small">© 2026 SAALIM S</p>
   </div>
  </aside>
-
 </main>
 
-<footer>© 2026 SAALIM S</footer>
+<nav class="mobile-nav">
+ <a href="#home"><span>⌂</span>Mana</a>
+ <a href="#create"><span>＋</span>Post</a>
+ <a href="#posts"><span>▤</span>Feed</a>
+ <a href="#account"><span>●</span>Account</a>
+</nav>
+<footer>© 2026 SAALIM S — Hawaasa keenya</footer>
 
 <script type="module">
-import { initializeApp } from
- "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- signOut,
- onAuthStateChanged
-} from
- "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-
+ getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+ signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import {
- getFirestore,
- collection,
- addDoc,
- doc,
- setDoc,
- deleteDoc,
- getDocs,
- query,
- orderBy,
- onSnapshot,
- serverTimestamp
-} from
- "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+ getFirestore, collection, addDoc, doc, setDoc, deleteDoc, getDocs,
+ query, orderBy, onSnapshot, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const firebaseConfig = {
  apiKey: "AIzaSyB8HzmZMAkgDjvI5sF6lLrczh2H5KkP2Hk",
@@ -243,83 +201,52 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-
 const $ = id => document.getElementById(id);
 let currentUser = null;
+let allPosts = [];
 
 function safe(value){
  return String(value ?? "").replace(/[&<>"']/g, char => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
  }[char]));
 }
-
-function showAuthMessage(message){
- $("authMessage").textContent = message;
-}
-
-function showStatus(message){
- $("status").textContent = message;
-}
-
+function showAuthMessage(message){ $("authMessage").textContent = message; }
+function showStatus(message){ $("status").textContent = message; }
 function dateText(timestamp){
  if(!timestamp || !timestamp.toDate) return "Amma";
  return timestamp.toDate().toLocaleString();
 }
+function initials(email){
+ return (email || "S").trim().charAt(0).toUpperCase();
+}
 
-// SIGN UP
 $("signupBtn").addEventListener("click", async () => {
  const email = $("signupEmail").value.trim();
  const password = $("signupPassword").value;
-
- if(!email || !password){
-  showAuthMessage("Email fi password guuti.");
-  return;
- }
-
+ if(!email || !password){ showAuthMessage("Email fi password guuti."); return; }
  try{
   await createUserWithEmailAndPassword(auth,email,password);
   showAuthMessage("Account uumameera!");
- }catch(error){
-  showAuthMessage(error.message);
- }
+ }catch(error){ showAuthMessage(error.message); }
 });
 
-// LOGIN
 $("loginBtn").addEventListener("click", async () => {
  const email = $("loginEmail").value.trim();
  const password = $("loginPassword").value;
-
- if(!email || !password){
-  showAuthMessage("Email fi password guuti.");
-  return;
- }
-
+ if(!email || !password){ showAuthMessage("Email fi password guuti."); return; }
  try{
   await signInWithEmailAndPassword(auth,email,password);
   showAuthMessage("Seenteetta!");
- }catch(error){
-  showAuthMessage(error.message);
- }
+ }catch(error){ showAuthMessage(error.message); }
 });
 
-// LOGOUT
 $("logoutBtn").addEventListener("click", async () => {
- try{
-  await signOut(auth);
-  showAuthMessage("Baateetta.");
- }catch(error){
-  showAuthMessage(error.message);
- }
+ try{ await signOut(auth); showAuthMessage("Baateetta."); }
+ catch(error){ showAuthMessage(error.message); }
 });
 
-// AUTH STATE
 onAuthStateChanged(auth, user => {
  currentUser = user;
-
  if(user){
   $("authForms").classList.add("hidden");
   $("loggedIn").classList.remove("hidden");
@@ -330,315 +257,188 @@ onAuthStateChanged(auth, user => {
   $("loggedIn").classList.add("hidden");
   $("accountStatus").textContent = "Seeni ykn account haaraa uumi.";
  }
-
 });
 
-// CREATE POST
 $("shareBtn").addEventListener("click", async () => {
- if(!currentUser){
-  showStatus("Dura account kee seeni.");
-  return;
- }
-
+ if(!currentUser){ showStatus("Dura account kee seeni."); return; }
  const message = $("message").value.trim();
-
- if(!message){
-  showStatus("Barreeffama kee galchi.");
-  return;
- }
-
+ if(!message){ showStatus("Barreeffama kee galchi."); return; }
  $("shareBtn").disabled = true;
-
  try{
   await addDoc(collection(db,"posts"),{
-   uid:currentUser.uid,
-   email:currentUser.email,
-   text:message,
-   createdAt:serverTimestamp()
+   uid:currentUser.uid,email:currentUser.email,text:message,createdAt:serverTimestamp()
   });
-
   $("message").value = "";
   showStatus("Post kee milkaa'inaan maxxanfameera!");
- }catch(error){
-  showStatus("Dogoggora: " + error.message);
- }finally{
-  $("shareBtn").disabled = false;
- }
+ }catch(error){ showStatus("Dogoggora: " + error.message); }
+ finally{ $("shareBtn").disabled = false; }
 });
 
-// REACTIONS
 const reactions = ["Like","Love","Care","Sad","Angry"];
-
 async function loadReactions(postId, container){
  try{
-  const snap = await getDocs(
-   collection(db,"posts",postId,"likes")
-  );
-
+  const snap = await getDocs(collection(db,"posts",postId,"likes"));
   const counts = {};
   let mine = "";
-
   snap.forEach(item => {
-   const data = item.data();
-   const type = data.type || "Like";
+   const data = item.data(), type = data.type || "Like";
    counts[type] = (counts[type] || 0) + 1;
-
-   if(currentUser && item.id === currentUser.uid){
-    mine = type;
-   }
+   if(currentUser && item.id === currentUser.uid) mine = type;
   });
-
-  container.innerHTML = reactions.map(type => `
-   <button class="${mine === type ? "" : "secondary"}"
-    data-reaction="${type}">
-    ${type} (${counts[type] || 0})
-   </button>
-  `).join("");
-
+  container.innerHTML = reactions.map(type =>
+   `<button class="${mine === type ? "selected" : ""}" data-reaction="${type}">${type} · ${counts[type] || 0}</button>`
+  ).join("");
   container.querySelectorAll("button").forEach(button => {
    button.addEventListener("click", async () => {
-    if(!currentUser){
-     alert("Dura account kee seeni.");
-     return;
-    }
-
+    if(!currentUser){ alert("Dura account kee seeni."); return; }
     const type = button.dataset.reaction;
     const ref = doc(db,"posts",postId,"likes",currentUser.uid);
-
     try{
-     if(mine === type){
-      await deleteDoc(ref);
-     }else{
-      await setDoc(ref,{
-       uid:currentUser.uid,
-       type:type,
-       createdAt:serverTimestamp()
-      });
-     }
+     if(mine === type) await deleteDoc(ref);
+     else await setDoc(ref,{uid:currentUser.uid,type,createdAt:serverTimestamp()});
      await loadReactions(postId,container);
-    }catch(error){
-     alert("Reaction hin milkoofne: " + error.message);
-    }
+    }catch(error){ alert("Reaction hin milkoofne: " + error.message); }
    });
   });
- }catch(error){
-  container.textContent = "Reactions fe'uun hin dandeenye.";
- }
+ }catch(error){ container.textContent = "Reactions fe'uun hin dandeenye."; }
 }
 
-// COMMENTS AND REPLIES
 async function loadComments(postId, area){
  area.innerHTML = "<p class='small'>Comments fe'aa jirra...</p>";
-
  try{
-  const q = query(
-   collection(db,"posts",postId,"comments"),
-   orderBy("createdAt","asc")
-  );
-
+  const q = query(collection(db,"posts",postId,"comments"),orderBy("createdAt","asc"));
   const snap = await getDocs(q);
   area.innerHTML = "";
-
-  if(snap.empty){
-   area.innerHTML = "<p class='small'>Comment hin jiru.</p>";
-  }
-
+  if(snap.empty) area.innerHTML = "<p class='small muted'>Comment hin jiru.</p>";
   for(const item of snap.docs){
-   const comment = item.data();
-   const commentId = item.id;
-
+   const comment = item.data(), commentId = item.id;
    const div = document.createElement("div");
    div.className = "comment";
-
    div.innerHTML = `
     <strong>${safe(comment.email || "User")}</strong>
     <p class="post-text">${safe(comment.text)}</p>
     <div class="small">${safe(dateText(comment.createdAt))}</div>
     <button class="secondary replyBtn">Deebii</button>
-    <div class="replyArea"></div>
-   `;
-
+    <div class="replyArea"></div>`;
    const replyArea = div.querySelector(".replyArea");
-   const replyBtn = div.querySelector(".replyBtn");
-
-   replyBtn.addEventListener("click", async () => {
-    if(!currentUser){
-     alert("Dura seeni.");
-     return;
-    }
-
+   div.querySelector(".replyBtn").addEventListener("click", async () => {
+    if(!currentUser){ alert("Dura seeni."); return; }
     const text = prompt("Deebii kee barreessi:");
     if(!text || !text.trim()) return;
-
     try{
-     await addDoc(
-      collection(db,"posts",postId,"comments",commentId,"replies"),
-      {
-       uid:currentUser.uid,
-       email:currentUser.email,
-       text:text.trim(),
-       createdAt:serverTimestamp()
-      }
-     );
-
+     await addDoc(collection(db,"posts",postId,"comments",commentId,"replies"),{
+      uid:currentUser.uid,email:currentUser.email,text:text.trim(),createdAt:serverTimestamp()
+     });
      await loadReplies(postId,commentId,replyArea);
-    }catch(error){
-     alert("Deebiin hin ergamne: " + error.message);
-    }
+    }catch(error){ alert("Deebiin hin ergamne: " + error.message); }
    });
-
    area.appendChild(div);
    await loadReplies(postId,commentId,replyArea);
   }
- }catch(error){
-  area.textContent = "Comments fe'uun hin danda'amne.";
- }
+ }catch(error){ area.textContent = "Comments fe'uun hin danda'amne."; }
 }
 
 async function loadReplies(postId,commentId,area){
  try{
-  const q = query(
-   collection(db,"posts",postId,"comments",commentId,"replies"),
-   orderBy("createdAt","asc")
-  );
-
+  const q = query(collection(db,"posts",postId,"comments",commentId,"replies"),orderBy("createdAt","asc"));
   const snap = await getDocs(q);
   area.innerHTML = "";
-
   snap.forEach(item => {
-   const reply = item.data();
-   const div = document.createElement("div");
+   const reply = item.data(), div = document.createElement("div");
    div.className = "reply";
-   div.innerHTML = `
-    <strong>${safe(reply.email || "User")}</strong>
-    <p class="post-text">${safe(reply.text)}</p>
-    <span class="small">${safe(dateText(reply.createdAt))}</span>
-   `;
+   div.innerHTML = `<strong>${safe(reply.email || "User")}</strong><p class="post-text">${safe(reply.text)}</p><span class="small">${safe(dateText(reply.createdAt))}</span>`;
    area.appendChild(div);
   });
- }catch(error){
-  area.textContent = "Deebiiwwan fe'uun hin danda'amne.";
- }
+ }catch(error){ area.textContent = "Deebiiwwan fe'uun hin danda'amne."; }
 }
 
-// DISPLAY POSTS
 function renderPost(postId, post){
  const card = document.createElement("article");
  card.className = "card";
-
  const head = document.createElement("div");
  head.className = "post-head";
- head.innerHTML = `
-  <div>
-   <strong>${safe(post.email || "User")}</strong>
-   <div class="small">${safe(dateText(post.createdAt))}</div>
-  </div>
- `;
-
+ head.innerHTML = `<div class="post-author"><div class="avatar">${safe(initials(post.email))}</div><div><strong>${safe(post.email || "User")}</strong><div class="small">${safe(dateText(post.createdAt))}</div></div></div>`;
  if(currentUser && currentUser.uid === post.uid){
   const deleteButton = document.createElement("button");
-  deleteButton.className = "danger";
-  deleteButton.textContent = "Haqi";
+  deleteButton.className = "danger"; deleteButton.textContent = "Haqi";
   deleteButton.addEventListener("click", async () => {
    if(!confirm("Post kana haquu barbaaddaa?")) return;
-
-   try{
-    await deleteDoc(doc(db,"posts",postId));
-   }catch(error){
-    alert("Post haquun hin danda'amne: " + error.message);
-   }
+   try{ await deleteDoc(doc(db,"posts",postId)); }
+   catch(error){ alert("Post haquun hin danda'amne: " + error.message); }
   });
   head.appendChild(deleteButton);
  }
-
  const text = document.createElement("p");
- text.className = "post-text";
- text.textContent = post.text || "";
-
+ text.className = "post-text"; text.textContent = post.text || "";
  const reactionArea = document.createElement("div");
  reactionArea.className = "actions";
-
  const commentHeading = document.createElement("h3");
  commentHeading.textContent = "Comments";
-
  const commentArea = document.createElement("div");
-
  const commentInput = document.createElement("input");
  commentInput.placeholder = "Comment kee barreessi...";
-
  const commentButton = document.createElement("button");
  commentButton.textContent = "Ergi";
-
  commentButton.addEventListener("click", async () => {
-  if(!currentUser){
-   alert("Dura account kee seeni.");
-   return;
-  }
-
+  if(!currentUser){ alert("Dura account kee seeni."); return; }
   const value = commentInput.value.trim();
   if(!value) return;
-
   commentButton.disabled = true;
-
   try{
-   await addDoc(
-    collection(db,"posts",postId,"comments"),
-    {
-     uid:currentUser.uid,
-     email:currentUser.email,
-     text:value,
-     createdAt:serverTimestamp()
-    }
-   );
-
+   await addDoc(collection(db,"posts",postId,"comments"),{
+    uid:currentUser.uid,email:currentUser.email,text:value,createdAt:serverTimestamp()
+   });
    commentInput.value = "";
    await loadComments(postId,commentArea);
-  }catch(error){
-   alert("Comment hin ergamne: " + error.message);
-  }finally{
-   commentButton.disabled = false;
-  }
+  }catch(error){ alert("Comment hin ergamne: " + error.message); }
+  finally{ commentButton.disabled = false; }
  });
-
- card.append(
-  head,
-  text,
-  reactionArea,
-  commentHeading,
-  commentArea,
-  commentInput,
-  commentButton
- );
-
+ const compose = document.createElement("div");
+ compose.className = "comment-compose";
+ compose.append(commentInput,commentButton);
+ const shareButton = document.createElement("button");
+ shareButton.className = "secondary";
+ shareButton.textContent = "Share";
+ shareButton.addEventListener("click", async () => {
+  const shareData = {title:"SAALIM S",text:post.text || "",url:location.href};
+  try{
+   if(navigator.share) await navigator.share(shareData);
+   else if(navigator.clipboard){ await navigator.clipboard.writeText((post.text || "") + "\n" + location.href); alert("Link copy ta'eera."); }
+   else alert("Share gochuuf browser kee fayyadami.");
+  }catch(error){ if(error.name !== "AbortError") alert("Share gochuun hin danda'amne."); }
+ });
+ card.append(head,text,reactionArea,shareButton,commentHeading,commentArea,compose);
  $("posts").appendChild(card);
-
  loadReactions(postId,reactionArea);
  loadComments(postId,commentArea);
 }
 
-// REAL-TIME POSTS
-const postsQuery = query(
- collection(db,"posts"),
- orderBy("createdAt","desc")
-);
-
-onSnapshot(postsQuery, snapshot => {
+function displayPosts(posts){
  $("posts").innerHTML = "";
-
- if(snapshot.empty){
+ if(!posts.length){
   $("posts").innerHTML = "<div class='panel'>Post hin jiru. Post haaraa maxxansi!</div>";
   return;
  }
+ posts.forEach(item => renderPost(item.id,item.data));
+}
 
- snapshot.forEach(item => {
-  renderPost(item.id,item.data());
- });
-
+const postsQuery = query(collection(db,"posts"),orderBy("createdAt","desc"));
+onSnapshot(postsQuery, snapshot => {
+ allPosts = snapshot.docs.map(item => ({id:item.id,data:item.data()}));
+ displayPosts(allPosts);
 }, error => {
- $("posts").textContent =
-  "Postoota fe'uun hin danda'amne: " + error.message;
+ $("posts").textContent = "Postoota fe'uun hin danda'amne: " + error.message;
 });
 
+$("searchPosts").addEventListener("input", event => {
+ const term = event.target.value.trim().toLowerCase();
+ const filtered = allPosts.filter(item => {
+  const post = item.data;
+  return String(post.text || "").toLowerCase().includes(term) ||
+         String(post.email || "").toLowerCase().includes(term);
+ });
+ displayPosts(filtered);
+});
 </script>
 </body>
-</html>
+ </html>
