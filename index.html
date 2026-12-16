@@ -46,26 +46,49 @@ h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:0 0 10px}.muted,.smal
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import {getFirestore,collection,addDoc,doc,setDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp,getDocs} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import {getFirestore,collection,addDoc,doc,setDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyB8HzmZMAkgDjvI5sF6lLrczh2H5KkP2Hk",authDomain:"saalim-s.firebaseapp.com",projectId:"saalim-s",storageBucket:"saalim-s.firebasestorage.app",messagingSenderId:"518543309456",appId:"1:518543309456:web:00826032be894d9043b615",measurementId:"G-Z0965J31S9"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const $=id=>document.getElementById(id);let user=null,posts=[];
+const $=id=>document.getElementById(id);let user=null,posts=[],liveUnsubs=[];
 const say=(id,msg)=>$(id).textContent=msg;
 $("signup").onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$("signupEmail").value.trim(),$("signupPass").value);say("authStatus","Account created.");}catch(e){say("authStatus",e.message)}};
 $("login").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPass").value);say("authStatus","Logged in.");}catch(e){say("authStatus",e.message)}};
 $("logout").onclick=()=>signOut(auth).catch(e=>say("authStatus",e.message));
-onAuthStateChanged(auth,u=>{user=u;$("auth").classList.toggle("hidden",!!u);$("signed").classList.toggle("hidden",!u);$("who").textContent=u?`Logged in: ${u.email}`:"";$("displayName").value=u?.displayName||"";});
-$("saveProfile").onclick=async()=>{if(!user)return;try{await updateProfile(user,{displayName:$("displayName").value.trim()});await setDoc(doc(db,"users",user.uid),{uid:user.uid,email:user.email,displayName:$("displayName").value.trim(),updatedAt:serverTimestamp()},{merge:true});say("authStatus","Profile saved.");}catch(e){say("authStatus",e.message)}};
+onAuthStateChanged(auth,u=>{user=u;$("auth").classList.toggle("hidden",!!u);$("signed").classList.toggle("hidden",!u);$("who").textContent=u?`Logged in: ${u.email}`:"";$("displayName").value=u?.displayName||"";draw();});
+$("saveProfile").onclick=async()=>{if(!user)return;try{const name=$("displayName").value.trim();await updateProfile(user,{displayName:name});await setDoc(doc(db,"users",user.uid),{uid:user.uid,email:user.email,displayName:name,updatedAt:serverTimestamp()},{merge:true});say("authStatus","Profile saved.");}catch(e){say("authStatus",e.message)}};
 $("publish").onclick=async()=>{if(!user){say("postStatus","Please log in first.");return}const text=$("postText").value.trim();if(!text){say("postStatus","Write something first.");return}try{await addDoc(collection(db,"posts"),{uid:user.uid,email:user.email,displayName:user.displayName||user.email,text,createdAt:serverTimestamp()});$("postText").value="";say("postStatus","Post published.");}catch(e){say("postStatus",e.message)}};
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function draw(){const term=$("search").value.toLowerCase();const list=posts.filter(p=>(p.text||"").toLowerCase().includes(term)||(p.email||"").toLowerCase().includes(term));$("feed").innerHTML="";if(!list.length){$("feed").textContent="No posts yet.";return}
-for(const p of list){const el=document.createElement("article");el.className="post";el.innerHTML=`<div class="post-head"><div class="row"><div class="avatar">${esc((p.displayName||p.email||"S").slice(0,1).toUpperCase())}</div><div><b>${esc(p.displayName||p.email||"User")}</b><div class="small">${p.createdAt?.toDate?p.createdAt.toDate().toLocaleString():"Just now"}</div></div></div>${user?.uid===p.uid?'<button class="del">Delete</button>':""}</div><p>${esc(p.text)}</p><div class="actions"><button class="like">👍 Like</button><button class="commentToggle">💬 Comment</button><button class="share">↗ Share</button></div><div class="commentBox hidden"><input class="commentText" placeholder="Write a comment..."><button class="sendComment">Send</button><div class="comments">Loading comments...</div></div>`;
-if(user?.uid===p.uid)el.querySelector(".del").onclick=async()=>{if(confirm("Delete this post?"))await deleteDoc(doc(db,"posts",p.id))};
-el.querySelector(".like").onclick=async()=>{if(!user){alert("Log in first");return}try{await setDoc(doc(db,"posts",p.id,"likes",user.uid),{uid:user.uid,createdAt:serverTimestamp()},{merge:true});el.querySelector(".like").textContent="👍 Liked"}catch(e){alert(e.message)}};
-const box=el.querySelector(".commentBox");el.querySelector(".commentToggle").onclick=()=>box.classList.toggle("hidden");
-const comments=el.querySelector(".comments");onSnapshot(query(collection(db,"posts",p.id,"comments"),orderBy("createdAt","asc")),s=>{comments.innerHTML="";s.forEach(c=>{const d=c.data(),v=document.createElement("div");v.className="comment";v.innerHTML=`<b>${esc(d.displayName||d.email||"User")}</b><br>${esc(d.text)}`;comments.append(v)})});
-el.querySelector(".sendComment").onclick=async()=>{if(!user){alert("Log in first");return}const value=el.querySelector(".commentText").value.trim();if(!value)return;try{await addDoc(collection(db,"posts",p.id,"comments"),{uid:user.uid,email:user.email,displayName:user.displayName||user.email,text:value,createdAt:serverTimestamp()});el.querySelector(".commentText").value=""}catch(e){alert(e.message)}};
-el.querySelector(".share").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);alert("Page link copied")}catch{alert(location.href)}};$("feed").append(el)}}
+function draw(){
+ liveUnsubs.forEach(unsub=>unsub());liveUnsubs=[];
+ const term=$("search").value.toLowerCase();
+ const list=posts.filter(p=>(p.text||"").toLowerCase().includes(term)||(p.email||"").toLowerCase().includes(term)||(p.displayName||"").toLowerCase().includes(term));
+ $("feed").innerHTML="";
+ if(!list.length){$("feed").textContent="No posts yet.";return}
+ for(const p of list){
+  const el=document.createElement("article");el.className="post";el.id="post-"+p.id;
+  el.innerHTML=`<div class="post-head"><div class="row"><div class="avatar">${esc((p.displayName||p.email||"S").slice(0,1).toUpperCase())}</div><div><b>${esc(p.displayName||p.email||"User")}</b><div class="small">${p.createdAt?.toDate?p.createdAt.toDate().toLocaleString():"Just now"}</div></div></div>${user?.uid===p.uid?'<button class="del">Delete</button>':""}</div><p>${esc(p.text)}</p><div class="small counts"><span class="likeCount">0 likes</span> · <span class="commentCount">0 comments</span></div><div class="actions"><button class="like">👍 Like</button><button class="commentToggle">💬 Comment</button><button class="share">↗ Share</button></div><div class="commentBox hidden"><input class="commentText" maxlength="1000" placeholder="Write a comment..."><button class="sendComment">Send</button><div class="comments"></div></div>`;
+  if(user?.uid===p.uid)el.querySelector(".del").onclick=async()=>{if(confirm("Delete this post?"))try{await deleteDoc(doc(db,"posts",p.id))}catch(e){alert(e.message)}};
+  const likeRef=collection(db,"posts",p.id,"likes");
+  const likeBtn=el.querySelector(".like");
+  const unsubLikes=onSnapshot(likeRef,s=>{
+   el.querySelector(".likeCount").textContent=`${s.size} likes`;
+   const mine=!!user&&s.docs.some(d=>d.id===user.uid);
+   likeBtn.classList.toggle("active",mine);likeBtn.textContent=mine?"👍 Liked":"👍 Like";
+  },e=>console.error("Likes:",e));
+  liveUnsubs.push(unsubLikes);
+  likeBtn.onclick=async()=>{if(!user){alert("Log in first");return}try{const mine=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js").then(m=>m.getDoc(doc(db,"posts",p.id,"likes",user.uid)));if(mine.exists())await deleteDoc(doc(db,"posts",p.id,"likes",user.uid));else await setDoc(doc(db,"posts",p.id,"likes",user.uid),{uid:user.uid,createdAt:serverTimestamp()});}catch(e){alert("Like hin milkoofne: "+e.message)}};
+  const box=el.querySelector(".commentBox");el.querySelector(".commentToggle").onclick=()=>box.classList.toggle("hidden");
+  const comments=el.querySelector(".comments");
+  const unsubComments=onSnapshot(query(collection(db,"posts",p.id,"comments"),orderBy("createdAt","asc")),s=>{
+   comments.innerHTML="";el.querySelector(".commentCount").textContent=`${s.size} comments`;
+   s.forEach(c=>{const d=c.data(),v=document.createElement("div");v.className="comment";v.innerHTML=`<b>${esc(d.displayName||d.email||"User")}</b><br>${esc(d.text)}`;comments.append(v)});
+  },e=>{comments.textContent="Comments error: "+e.message});
+  liveUnsubs.push(unsubComments);
+  el.querySelector(".sendComment").onclick=async()=>{if(!user){alert("Log in first");return}const value=el.querySelector(".commentText").value.trim();if(!value)return;try{await addDoc(collection(db,"posts",p.id,"comments"),{uid:user.uid,email:user.email,displayName:user.displayName||user.email,text:value,createdAt:serverTimestamp()});el.querySelector(".commentText").value=""}catch(e){alert("Comment hin ergamne: "+e.message)}};
+  el.querySelector(".share").onclick=async()=>{const url=location.origin+location.pathname+"#post-"+p.id;try{if(navigator.share)await navigator.share({title:"SAALIM S",text:"Post kana ilaali",url});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);alert("Linkii post copy ta'eera.")}else{prompt("Linkii post kana copy godhi:",url)}}catch(e){if(e.name!=="AbortError")alert("Share hin milkoofne: "+e.message)}};
+  $("feed").append(el);
+ }
+}
 onSnapshot(query(collection(db,"posts"),orderBy("createdAt","desc")),s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));draw()},e=>$("feed").textContent="Feed error: "+e.message);
 $("search").addEventListener("input",draw);
 </script></body></html>
