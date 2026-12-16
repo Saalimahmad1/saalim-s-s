@@ -5,90 +5,135 @@
 <meta name="theme-color" content="#1877f2"><title>SAALIM S</title>
 <style>
 :root{--blue:#1877f2;--bg:#f0f2f5;--ink:#1c1e21;--muted:#65676b;--line:#e4e6eb;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
-button,input,textarea{font:inherit}button{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.5}
-input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin:5px 0 10px}a{color:inherit;text-decoration:none}
-header{height:60px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:5;box-shadow:0 1px 3px #0002;gap:12px}
-.brand{font-size:25px;font-weight:800;color:var(--blue)}header input{max-width:340px;border:0;border-radius:25px;background:var(--bg);margin:0}
-nav{display:flex;gap:8px}nav a{padding:10px;color:var(--muted);font-weight:bold}nav a:hover{color:var(--blue)}
-main{max-width:1250px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:230px minmax(0,620px) 270px;gap:18px}
-.panel,.post{background:white;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px #0001}
-.side{position:sticky;top:75px;height:max-content}.side a{display:block;padding:12px;border-radius:8px;font-weight:bold}.side a:hover{background:var(--bg)}
-h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:0 0 10px}.muted,.small{color:var(--muted)}.small{font-size:12px}
-.row{display:flex;gap:10px;align-items:center}.avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#dbeafe;color:#1456a0;display:grid;place-items:center;font-weight:bold}
-#feed{min-height:150px}.post p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}.post-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.actions{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}.actions button{flex:1;background:#f0f2f5;color:#4b4f56}.actions button.active{background:#e7f3ff;color:var(--blue)}
-.comment{background:var(--bg);border-radius:12px;padding:9px;margin:8px 0}.hidden{display:none!important}.status{color:var(--blue);font-size:13px}
-#mobile{display:none}footer{text-align:center;padding:25px;color:var(--muted)}
-@media(max-width:950px){main{grid-template-columns:190px minmax(0,1fr)}.right{display:none}}
-@media(max-width:650px){header{padding:0 10px}header input{max-width:45%}header nav{display:none}main{display:block;margin:10px auto;padding:0 9px}.side{display:none}#mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom));z-index:8;border-top:1px solid var(--line)}#mobile a{font-size:11px;text-align:center;font-weight:bold;color:var(--muted)}body{padding-bottom:70px}.panel,.post{padding:13px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}button,input,textarea,select{font:inherit}button{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}button.secondary{background:#eef0f3;color:#34383d}button.danger{background:#b42318}button:disabled{opacity:.5}input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;margin:5px 0 10px;background:white}textarea{min-height:76px;resize:vertical}a{color:inherit;text-decoration:none}
+header{height:60px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:5;box-shadow:0 1px 3px #0002;gap:12px}.brand{font-size:25px;font-weight:800;color:var(--blue)}header input{max-width:340px;border:0;border-radius:25px;background:var(--bg);margin:0}nav{display:flex;gap:8px}nav a{padding:10px;color:var(--muted);font-weight:bold}
+main{max-width:1250px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:220px minmax(0,650px) 250px;gap:18px}.panel,.post{background:white;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px #0001}.side{position:sticky;top:75px;height:max-content}.side a{display:block;padding:12px;border-radius:8px;font-weight:bold;color:#34383d}.side a:hover,.side a.active{background:#e7f3ff;color:var(--blue)}h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:0 0 10px}.muted,.small{color:var(--muted)}.small{font-size:12px}.row{display:flex;gap:10px;align-items:center}.avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#dbeafe;color:#1456a0;display:grid;place-items:center;font-weight:bold}.view{display:none}.view.active{display:block}.actions{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.actions button{flex:1;background:#f0f2f5;color:#4b4f56}.actions button.active{background:#e7f3ff;color:var(--blue)}.post p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}.post-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.comment{background:var(--bg);border-radius:12px;padding:9px;margin:8px 0}.hidden{display:none!important}.status{color:var(--blue);font-size:13px}.tile{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}.storyrow{display:flex;gap:10px;overflow:auto}.story{min-width:105px;height:145px;border-radius:12px;background:linear-gradient(160deg,#1877f2,#8ab8ff);color:white;padding:10px;display:flex;align-items:end;font-weight:bold}.pill{display:inline-block;background:#e7f3ff;color:#1456a0;padding:5px 9px;border-radius:20px;font-size:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.empty{text-align:center;padding:25px;color:var(--muted)}footer{text-align:center;padding:25px;color:var(--muted)}#mobile{display:none}
+@media(max-width:950px){main{grid-template-columns:180px minmax(0,1fr)}.right{display:none}}@media(max-width:650px){header{padding:0 10px}header input{max-width:42%}header nav{display:none}main{display:block;margin:10px auto;padding:0 9px}.side{display:none}#mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:8;border-top:1px solid var(--line)}#mobile a{font-size:10px;text-align:center;font-weight:bold;color:var(--muted)}body{padding-bottom:70px}.panel,.post{padding:13px}.grid2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="#">SAALIM S</a><input id="search" placeholder="Barbaadi..." aria-label="Search"><nav><a href="#home">Home</a><a href="#friends">Friends</a><a href="#messages">Messages</a><a href="#account">Account</a></nav></header>
-<main id="home">
-<aside class="side panel"><div class="row"><div class="avatar">S</div><b>SAALIM S</b></div><hr><a href="#home">⌂ Home</a><a href="#friends">♧ Friends</a><a href="#messages">✉ Messages</a><a href="#notifications">♢ Notifications</a><a href="#account">⚙ Account</a></aside>
+<header><a class="brand" href="#" onclick="show('home');return false">SAALIM S</a><input id="search" placeholder="Barbaadi..." aria-label="Search"><nav><a href="#" onclick="show('home');return false">Home</a><a href="#" onclick="show('friends');return false">Friends</a><a href="#" onclick="show('messages');return false">Messages</a><a href="#" onclick="show('profile');return false">Profile</a></nav></header>
+<main>
+<aside class="side panel"><div class="row"><div class="avatar" id="sideAvatar">S</div><b id="sideName">SAALIM S</b></div><hr>
+<a href="#" data-view="home" class="active">⌂ Home</a><a href="#" data-view="friends">♧ Friends</a><a href="#" data-view="messages">✉ Messages</a><a href="#" data-view="notifications">♢ Notifications</a><a href="#" data-view="groups">▦ Groups</a><a href="#" data-view="pages">▣ Pages</a><a href="#" data-view="profile">● Profile</a><a href="#" data-view="settings">⚙ Settings</a><a href="#" data-view="marketplace">Marketplace</a><a href="#" data-view="events">Events</a><a href="#" data-view="saved">Saved posts</a><a href="#" data-view="verification">Verification</a><a href="#" data-view="admin">Admin</a></aside>
 <section>
-<div class="panel" id="account"><h2>Account</h2><div id="auth">
-<h3>Create account</h3><input id="signupEmail" type="email" placeholder="Email"><input id="signupPass" type="password" placeholder="Password (minimum 6)"><button id="signup">Sign up</button><hr><h3>Log in</h3><input id="loginEmail" type="email" placeholder="Email"><input id="loginPass" type="password" placeholder="Password"><button id="login">Log in</button></div>
-<div id="signed" class="hidden"><p id="who"></p><input id="displayName" placeholder="Your display name"><button id="saveProfile">Save profile</button> <button id="logout">Log out</button></div><p id="authStatus" class="status"></p></div>
-<div class="panel"><h2>Stories</h2><p class="muted small">Stories feature: planned for the next upgrade.</p></div>
-<div class="panel" id="create"><h2>What's on your mind?</h2><textarea id="postText" placeholder="Waan yaada keessa jiru qoodadhu..."></textarea><button id="publish">Publish</button><p id="postStatus" class="status"></p></div>
-<h2>News Feed</h2><div id="feed">Loading posts...</div>
-<div class="panel" id="friends"><h2>Friends</h2><p class="muted">Friend requests and friend lists will be added after the core profile and feed are verified.</p></div>
-<div class="panel" id="messages"><h2>Messages</h2><p class="muted">Private messaging will be enabled in the next stage with its own Firestore security rules.</p></div>
-<div class="panel" id="notifications"><h2>Notifications</h2><p class="muted">Notifications will be enabled in the next stage.</p></div>
+
+<div class="panel" id="firebasePanel">
+  <h2>SAALIM S — Firebase account</h2>
+  <p class="small muted">Fuula kana irraa account uumuu ykn seenuu dandeessa. Email dhugaa kee namootaaf hin maxxansin.</p>
+  <label class="small">Maqaa agarsiisaa</label><input id="fbDisplayName" placeholder="Maqaa kee" autocomplete="name">
+  <label class="small">Email</label><input id="fbEmail" type="email" autocomplete="email" placeholder="Email">
+  <label class="small">Password</label><input id="fbPassword" type="password" autocomplete="current-password" placeholder="Password">
+  <div class="row"><button id="fbRegister">Account uumi</button><button class="secondary" id="fbLogin">Seeni</button><button class="danger" id="fbLogout">Logout</button></div>
+  <p id="fbAuthStatus" class="status">Firebase connection qophaa'aa jira.</p>
+  <hr>
+  <h3>Online posts</h3>
+  <select id="fbVisibility"><option value="private">Private</option><option value="friends">Friends</option><option value="public">Public</option></select>
+<textarea id="fbPostText" placeholder="Post kee barreessi..."></textarea>
+  <label class="small">Suuraa/viidiyoo upload (Firebase Storage)</label><input id="fbMedia" type="file" accept="image/*,video/*">
+  <button id="fbPublish">Online maxxansi</button>
+  <div id="fbFeed"></div>
+</div>
+<div id="home" class="view active">
+<div class="panel"><h2>Stories</h2><div class="storyrow" id="stories"></div><div class="row" style="margin-top:10px"><input id="storyText" placeholder="Story gabaabaa..."><button id="addStory">Add</button></div><p class="small muted">Storywwan kun demo kana keessatti bilbila kana qofa irratti kuufamu.</p></div>
+<div class="panel"><h2>What's on your mind?</h2><textarea id="postText" placeholder="Waan yaada keessa jiru qoodadhu..."></textarea><div class="row"><select id="postAudience" style="max-width:150px"><option>Public</option><option>Friends</option><option>Only me</option></select><button id="publish">Publish</button></div><p id="postStatus" class="status"></p></div>
+<h2>News Feed</h2><div id="feed"></div></div>
+<div id="friends" class="view"><div class="panel"><h2>Friends</h2><p class="muted">Maqaa hiriyyaa demo itti dabali.</p><input id="friendName" placeholder="Maqaa hiriyyaa"><button id="addFriend">Add friend</button><div id="friendList"></div></div></div>
+<div id="messages" class="view"><div class="panel"><h2>Messages</h2><p class="small muted">Chat demo: ergaan kun meeshaa kana irratti qofa kuufama; nama biraatti hin ergamu.</p><div id="chatLog" class="tile"></div><input id="chatText" placeholder="Ergaa barreessi..."><button id="sendChat">Send</button></div></div>
+<div id="notifications" class="view"><div class="panel"><h2>Notifications</h2><div id="noticeList"></div></div></div>
+<div id="groups" class="view"><div class="panel"><h2>Groups</h2><input id="groupName" placeholder="Maqaa group"><textarea id="groupAbout" placeholder="Ibsa gabaabaa"></textarea><button id="addGroup">Create group</button><div id="groupList"></div></div></div>
+<div id="pages" class="view"><div class="panel"><h2>Pages</h2><input id="pageName" placeholder="Maqaa page"><textarea id="pageAbout" placeholder="Ibsa page"></textarea><button id="addPage">Create page</button><div id="pageList"></div></div></div>
+<div id="profile" class="view"><div class="panel"><h2>Profile</h2><div class="row"><div class="avatar" id="profileAvatar">S</div><div><b id="profileTitle">SAALIM S User</b><div class="small muted">Demo profile</div></div></div><label class="small">Display name</label><input id="profileName" placeholder="Maqaa kee"><label class="small">About me</label><textarea id="profileAbout" placeholder="Waa'ee kee barreessi"></textarea><button id="saveProfile">Save profile</button><p id="profileStatus" class="status"></p><h3>My posts</h3><div id="myPosts"></div></div></div>
+<div id="settings" class="view"><div class="panel"><h2>Settings & Privacy</h2><p>Demo settingwwan:</p><label><input type="checkbox" id="privateMode" style="width:auto"> Profile dhuunfaa (demo)</label><p class="small muted">Kun setting UI qofa; iccitii online mirkaneessuuf backend rules barbaachisa.</p><button class="secondary" id="exportData">Export demo data</button> <button class="danger" id="clearData">Clear demo data</button><p class="status" id="settingsStatus"></p></div></div>
+
+<div id="marketplace" class="view"><div class="panel"><h2>Marketplace (demo)</h2><input id="mTitle" placeholder="Maqaa meeshaa"><input id="mPrice" placeholder="Gatii"><textarea id="mAbout" placeholder="Ibsa"></textarea><button id="mAdd">Dabali</button><div id="mList"></div></div></div>
+<div id="events" class="view"><div class="panel"><h2>Events (demo)</h2><input id="eTitle" placeholder="Maqaa event"><input id="eDate" type="date"><textarea id="eAbout" placeholder="Ibsa"></textarea><button id="eAdd">Dabali</button><div id="eList"></div></div></div>
+<div id="saved" class="view"><div class="panel"><h2>Saved posts</h2><p>Post kuufaman asitti mul’atu.</p><div id="sList"></div></div></div>
+<div id="verification" class="view"><div class="panel"><h2>Account verification</h2><textarea id="vReason" placeholder="Sababa gaaffii"></textarea><button id="vSend">Gaaffii ergi</button><p id="vStatus"></p></div></div>
+<div id="admin" class="view"><div class="panel"><h2>Admin dashboard (demo)</h2><p>Kun dashboard fakkeenyaati qofa; admin dhugaa miti.</p><div id="aStats"></div></div></div>
+<div class="panel"><p class="small muted">SAALIM S demo. Marketplace, Events, Saved posts, Verification request fi Admin view kun browser kana qofa irratti hojjetu. Chat online, friend request dhugaa, live video, voice/video calls fi privacy/security guutuu backend fi qindaa’ina nageenyaa barbaadu. Odeeffannoo dhuunfaa hin maxxansin.</p></div>
 </section>
-<aside class="right"><div class="panel"><h3>Welcome to SAALIM S</h3><p class="muted">Hawaasa keenya. Yaada qoodadhu, namoota waliin wal qunnami.</p></div><div class="panel"><h3>About</h3><p class="muted">SAALIM S — Our Community</p></div></aside>
+<aside class="right"><div class="panel"><h3>Welcome to SAALIM S</h3><p class="muted">Hawaasa keenya. Yaada qoodadhu, namoota waliin wal qunnami.</p><span class="pill">Community demo</span></div><div class="panel"><h3>About</h3><p class="muted">SAALIM S — Our Community</p></div></aside>
 </main>
-<nav id="mobile"><a href="#home">⌂<br>Home</a><a href="#create">＋<br>Post</a><a href="#friends">♧<br>Friends</a><a href="#messages">✉<br>Chat</a><a href="#account">●<br>Account</a></nav>
+<nav id="mobile"><a href="#" onclick="show('home');return false">⌂<br>Home</a><a href="#" onclick="show('home');return false">＋<br>Post</a><a href="#" onclick="show('friends');return false">♧<br>Friends</a><a href="#" onclick="show('messages');return false">✉<br>Chat</a><a href="#" onclick="show('profile');return false">●<br>Profile</a></nav>
 <footer>© 2026 SAALIM S</footer>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import {getFirestore,collection,addDoc,doc,setDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyB8HzmZMAkgDjvI5sF6lLrczh2H5KkP2Hk",authDomain:"saalim-s.firebaseapp.com",projectId:"saalim-s",storageBucket:"saalim-s.firebasestorage.app",messagingSenderId:"518543309456",appId:"1:518543309456:web:00826032be894d9043b615",measurementId:"G-Z0965J31S9"};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const $=id=>document.getElementById(id);let user=null,posts=[],liveUnsubs=[];
-const say=(id,msg)=>$(id).textContent=msg;
-$("signup").onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$("signupEmail").value.trim(),$("signupPass").value);say("authStatus","Account created.");}catch(e){say("authStatus",e.message)}};
-$("login").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPass").value);say("authStatus","Logged in.");}catch(e){say("authStatus",e.message)}};
-$("logout").onclick=()=>signOut(auth).catch(e=>say("authStatus",e.message));
-onAuthStateChanged(auth,u=>{user=u;$("auth").classList.toggle("hidden",!!u);$("signed").classList.toggle("hidden",!u);$("who").textContent=u?`Logged in: ${u.email}`:"";$("displayName").value=u?.displayName||"";draw();});
-$("saveProfile").onclick=async()=>{if(!user)return;try{const name=$("displayName").value.trim();await updateProfile(user,{displayName:name});await setDoc(doc(db,"users",user.uid),{uid:user.uid,email:user.email,displayName:name,updatedAt:serverTimestamp()},{merge:true});say("authStatus","Profile saved.");}catch(e){say("authStatus",e.message)}};
-$("publish").onclick=async()=>{if(!user){say("postStatus","Please log in first.");return}const text=$("postText").value.trim();if(!text){say("postStatus","Write something first.");return}try{await addDoc(collection(db,"posts"),{uid:user.uid,email:user.email,displayName:user.displayName||user.email,text,createdAt:serverTimestamp()});$("postText").value="";say("postStatus","Post published.");}catch(e){say("postStatus",e.message)}};
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function draw(){
- liveUnsubs.forEach(unsub=>unsub());liveUnsubs=[];
- const term=$("search").value.toLowerCase();
- const list=posts.filter(p=>(p.text||"").toLowerCase().includes(term)||(p.email||"").toLowerCase().includes(term)||(p.displayName||"").toLowerCase().includes(term));
- $("feed").innerHTML="";
- if(!list.length){$("feed").textContent="No posts yet.";return}
- for(const p of list){
-  const el=document.createElement("article");el.className="post";el.id="post-"+p.id;
-  el.innerHTML=`<div class="post-head"><div class="row"><div class="avatar">${esc((p.displayName||p.email||"S").slice(0,1).toUpperCase())}</div><div><b>${esc(p.displayName||p.email||"User")}</b><div class="small">${p.createdAt?.toDate?p.createdAt.toDate().toLocaleString():"Just now"}</div></div></div>${user?.uid===p.uid?'<button class="del">Delete</button>':""}</div><p>${esc(p.text)}</p><div class="small counts"><span class="likeCount">0 likes</span> · <span class="commentCount">0 comments</span></div><div class="actions"><button class="like">👍 Like</button><button class="commentToggle">💬 Comment</button><button class="share">↗ Share</button></div><div class="commentBox hidden"><input class="commentText" maxlength="1000" placeholder="Write a comment..."><button class="sendComment">Send</button><div class="comments"></div></div>`;
-  if(user?.uid===p.uid)el.querySelector(".del").onclick=async()=>{if(confirm("Delete this post?"))try{await deleteDoc(doc(db,"posts",p.id))}catch(e){alert(e.message)}};
-  const likeRef=collection(db,"posts",p.id,"likes");
-  const likeBtn=el.querySelector(".like");
-  const unsubLikes=onSnapshot(likeRef,s=>{
-   el.querySelector(".likeCount").textContent=`${s.size} likes`;
-   const mine=!!user&&s.docs.some(d=>d.id===user.uid);
-   likeBtn.classList.toggle("active",mine);likeBtn.textContent=mine?"👍 Liked":"👍 Like";
-  },e=>console.error("Likes:",e));
-  liveUnsubs.push(unsubLikes);
-  likeBtn.onclick=async()=>{if(!user){alert("Log in first");return}try{const mine=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js").then(m=>m.getDoc(doc(db,"posts",p.id,"likes",user.uid)));if(mine.exists())await deleteDoc(doc(db,"posts",p.id,"likes",user.uid));else await setDoc(doc(db,"posts",p.id,"likes",user.uid),{uid:user.uid,createdAt:serverTimestamp()});}catch(e){alert("Like hin milkoofne: "+e.message)}};
-  const box=el.querySelector(".commentBox");el.querySelector(".commentToggle").onclick=()=>box.classList.toggle("hidden");
-  const comments=el.querySelector(".comments");
-  const unsubComments=onSnapshot(query(collection(db,"posts",p.id,"comments"),orderBy("createdAt","asc")),s=>{
-   comments.innerHTML="";el.querySelector(".commentCount").textContent=`${s.size} comments`;
-   s.forEach(c=>{const d=c.data(),v=document.createElement("div");v.className="comment";v.innerHTML=`<b>${esc(d.displayName||d.email||"User")}</b><br>${esc(d.text)}`;comments.append(v)});
-  },e=>{comments.textContent="Comments error: "+e.message});
-  liveUnsubs.push(unsubComments);
-  el.querySelector(".sendComment").onclick=async()=>{if(!user){alert("Log in first");return}const value=el.querySelector(".commentText").value.trim();if(!value)return;try{await addDoc(collection(db,"posts",p.id,"comments"),{uid:user.uid,email:user.email,displayName:user.displayName||user.email,text:value,createdAt:serverTimestamp()});el.querySelector(".commentText").value=""}catch(e){alert("Comment hin ergamne: "+e.message)}};
-  el.querySelector(".share").onclick=async()=>{const url=location.origin+location.pathname+"#post-"+p.id;try{if(navigator.share)await navigator.share({title:"SAALIM S",text:"Post kana ilaali",url});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);alert("Linkii post copy ta'eera.")}else{prompt("Linkii post kana copy godhi:",url)}}catch(e){if(e.name!=="AbortError")alert("Share hin milkoofne: "+e.message)}};
-  $("feed").append(el);
- }
+<script type="module" src="./firebase-app.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='saalim_s_demo_v2';
+let data={name:'SAALIM S User',about:'',posts:[],stories:[],friends:[],messages:[],notices:[],groups:[],pages:[],private:false};
+try{data={...data,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(a=>a.classList.toggle('active',a.dataset.view===id));if(id==='profile')renderProfile()}
+document.querySelectorAll('[data-view]').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.view)});
+function notice(text){data.notices.unshift({text,when:new Date().toLocaleString()});data.notices=data.notices.slice(0,40);save();renderNotices()}
+function renderStories(){$('stories').innerHTML=data.stories.map(s=>`<div class="story">${esc(s.text)}</div>`).join('')||'<div class="empty">Story hin jiru</div>'}
+$('addStory').onclick=()=>{let t=$('storyText').value.trim();if(!t)return;data.stories.unshift({text:t});data.stories=data.stories.slice(0,12);$('storyText').value='';save();renderStories();notice('Story haaraa dabaltan.')};
+function renderFeed(){let q=$('search').value.toLowerCase();let arr=data.posts.filter(p=>(p.text+' '+p.name).toLowerCase().includes(q));$('feed').innerHTML=arr.map(p=>`<article class="post"><div class="post-head"><div class="row"><div class="avatar">${esc((p.name||'S')[0].toUpperCase())}</div><div><b>${esc(p.name)}</b><div class="small">${esc(p.when)} · ${esc(p.audience)}</div></div></div><button class="secondary" onclick="deletePost('${p.id}')">Delete</button></div><p>${esc(p.text)}</p><div class="small muted">${p.likes.length} likes · ${p.comments.length} comments</div><div class="actions"><button class="${p.likes.includes('me')?'active':''}" onclick="likePost('${p.id}')">👍 ${p.likes.includes('me')?'Liked':'Like'}</button><button onclick="toggleComment('${p.id}')">💬 Comment</button><button onclick="sharePost('${p.id}')">↗ Share</button></div><div id="comments-${p.id}"><div>${p.comments.map(c=>`<div class="comment"><b>${esc(c.name)}</b><br>${esc(c.text)}</div>`).join('')}</div><div class="row"><input id="comment-${p.id}" placeholder="Comment barreessi..."><button onclick="commentPost('${p.id}')">Send</button></div></div></article>`).join('')||'<div class="panel empty">Post hin jiru. Post haaraa jalqabi!</div>'}
+$('publish').onclick=()=>{let t=$('postText').value.trim();if(!t){$('postStatus').textContent='Barreeffama galchi.';return}data.posts.unshift({id:Date.now().toString(),name:data.name,text:t,audience:$('postAudience').value,when:new Date().toLocaleString(),likes:[],comments:[]});$('postText').value='';$('postStatus').textContent='Post demo maxxanfame.';save();renderFeed();notice('Post haaraa maxxanfame.')};
+window.likePost=id=>{let p=data.posts.find(x=>x.id===id);if(!p)return;p.likes=p.likes.includes('me')?p.likes.filter(x=>x!=='me'):[...p.likes,'me'];save();renderFeed()};
+window.toggleComment=id=>{let el=$('comments-'+id);el.classList.toggle('hidden')};
+window.commentPost=id=>{let p=data.posts.find(x=>x.id===id),input=$('comment-'+id),t=input.value.trim();if(!p||!t)return;p.comments.push({name:data.name,text:t});input.value='';save();renderFeed();notice('Comment kee dabalame.')};
+window.deletePost=id=>{if(confirm('Post kana haquu barbaaddaa?')){data.posts=data.posts.filter(p=>p.id!==id);save();renderFeed()}};
+window.sharePost=async id=>{let text='SAALIM S post: '+(data.posts.find(p=>p.id===id)?.text||'');try{if(navigator.share)await navigator.share({title:'SAALIM S',text});else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert('Post copy taʼe.')}else prompt('Copy godhi:',text)}catch(e){}};
+$('search').oninput=renderFeed;
+$('addFriend').onclick=()=>{let n=$('friendName').value.trim();if(!n)return;data.friends.push(n);$('friendName').value='';save();renderFriends();notice('Hiriyyaa demo dabalte.')};
+function renderFriends(){$('friendList').innerHTML=data.friends.map((n,i)=>`<div class="tile row"><div class="avatar">${esc(n[0].toUpperCase())}</div><b style="flex:1">${esc(n)}</b><button class="secondary" onclick="removeFriend(${i})">Remove</button></div>`).join('')||'<p class="empty">Hiriyyaa hin jiru.</p>'}
+window.removeFriend=i=>{data.friends.splice(i,1);save();renderFriends()};
+$('sendChat').onclick=()=>{let t=$('chatText').value.trim();if(!t)return;data.messages.push({text:t,when:new Date().toLocaleTimeString()});$('chatText').value='';save();renderChat()};
+function renderChat(){$('chatLog').innerHTML=data.messages.map(m=>`<div class="comment"><b>${esc(data.name)}</b> <span class="small">${esc(m.when)}</span><br>${esc(m.text)}</div>`).join('')||'Ergaan hin jiru.'}
+function renderNotices(){$('noticeList').innerHTML=data.notices.map(n=>`<div class="tile"><b>${esc(n.text)}</b><div class="small">${esc(n.when)}</div></div>`).join('')||'<div class="empty">Notification hin jiru.</div>'}
+$('addGroup').onclick=()=>{let n=$('groupName').value.trim();if(!n)return;data.groups.push({name:n,about:$('groupAbout').value.trim()});$('groupName').value='';$('groupAbout').value='';save();renderGroups()};
+function renderGroups(){$('groupList').innerHTML=data.groups.map(g=>`<div class="tile"><b>${esc(g.name)}</b><p>${esc(g.about)}</p><span class="pill">Demo group</span></div>`).join('')||'<p class="empty">Group hin jiru.</p>'}
+$('addPage').onclick=()=>{let n=$('pageName').value.trim();if(!n)return;data.pages.push({name:n,about:$('pageAbout').value.trim()});$('pageName').value='';$('pageAbout').value='';save();renderPages()};
+function renderPages(){$('pageList').innerHTML=data.pages.map(p=>`<div class="tile"><b>${esc(p.name)}</b><p>${esc(p.about)}</p><span class="pill">Demo page</span></div>`).join('')||'<p class="empty">Page hin jiru.</p>'}
+
+// Dabalata demo: odeeffannoon browser kana qofa irratti kuufama.
+data.saved = data.saved || [];
+data.market = data.market || [];
+data.events = data.events || [];
+data.verify = data.verify || [];
+window.savePost = function(id) {
+  if (data.saved.includes(id)) data.saved = data.saved.filter(x => x !== id);
+  else data.saved.push(id);
+  save(); renderSaved();
+};
+function renderSaved() {
+  const ps = data.posts.filter(p => data.saved.includes(p.id));
+  $('sList').innerHTML = ps.map(p => '<div class="tile"><b>'+esc(p.name)+'</b><p>'+esc(p.text)+'</p></div>').join('') || '<p class="empty">Post kuufame hin jiru.</p>';
 }
-onSnapshot(query(collection(db,"posts"),orderBy("createdAt","desc")),s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));draw()},e=>$("feed").textContent="Feed error: "+e.message);
-$("search").addEventListener("input",draw);
-</script></body></html>
+$('mAdd').onclick = function() {
+  const title=$('mTitle').value.trim(); if(!title)return;
+  data.market.push({title:title,price:$('mPrice').value,about:$('mAbout').value});
+  $('mTitle').value='';$('mPrice').value='';$('mAbout').value='';save();renderMarket();
+};
+function renderMarket() {
+  $('mList').innerHTML=data.market.map(x=>'<div class="tile"><b>'+esc(x.title)+'</b><p>'+esc(x.about)+'</p>'+esc(x.price)+'</div>').join('');
+}
+$('eAdd').onclick = function() {
+  const title=$('eTitle').value.trim(); if(!title)return;
+  data.events.push({title:title,date:$('eDate').value,about:$('eAbout').value});
+  $('eTitle').value='';$('eDate').value='';$('eAbout').value='';save();renderEvents();
+};
+function renderEvents() {
+  $('eList').innerHTML=data.events.map(x=>'<div class="tile"><b>'+esc(x.title)+'</b><p>'+esc(x.about)+'</p>'+esc(x.date)+'</div>').join('');
+}
+$('vSend').onclick = function() {
+  const reason=$('vReason').value.trim(); if(!reason)return;
+  data.verify.push({reason:reason,when:new Date().toLocaleString()});
+  $('vReason').value='';$('vStatus').textContent='Gaaffiin demo keessatti kuufame qofa; account hin mirkaneessine.';
+  save();renderAdmin();
+};
+function renderAdmin() {
+  $('aStats').textContent='Posts: '+data.posts.length+' | Events: '+data.events.length+' | Verification requests: '+data.verify.length;
+}
+
+function renderProfile(){$('profileName').value=data.name;$('profileAbout').value=data.about;$('profileTitle').textContent=data.name;$('profileAvatar').textContent=(data.name||'S')[0].toUpperCase();$('myPosts').innerHTML=data.posts.filter(p=>p.name===data.name).map(p=>`<div class="tile">${esc(p.text)}</div>`).join('')||'<p class="muted">Post kee asitti mulʼata.</p>'}
+$('saveProfile').onclick=()=>{data.name=$('profileName').value.trim()||'SAALIM S User';data.about=$('profileAbout').value.trim();save();$('sideName').textContent=data.name;$('sideAvatar').textContent=data.name[0].toUpperCase();renderProfile();renderFeed();$('profileStatus').textContent='Profile demo save taʼe.'};
+$('privateMode').checked=!!data.private;$('privateMode').onchange=e=>{data.private=e.target.checked;save()};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='saalim-s-demo-data.json';a.click();URL.revokeObjectURL(url)};
+$('clearData').onclick=()=>{if(confirm('Demo data hunda haquu barbaaddaa?')){localStorage.removeItem(KEY);location.reload()}};
+$('sideName').textContent=data.name;$('sideAvatar').textContent=(data.name||'S')[0].toUpperCase();renderStories();renderFeed();renderFriends();renderChat();renderNotices();renderGroups();renderPages();renderProfile();renderSaved();renderMarket();renderEvents();renderAdmin();
+</script>
+</body></html>
