@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,350 +5,1293 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#131921">
 <title>SAALIM STAR | Online Shopping</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f4f6;color:#17212b}
-header{background:#131921;color:white;padding:14px;position:sticky;top:0;z-index:5}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.logo{font-size:21px;font-weight:bold;color:#ffcc45}
-header input{width:100%;padding:11px;border:0;border-radius:5px;margin-top:12px}
-nav{display:flex;gap:18px;overflow:auto;padding:12px;background:#232f3e;color:white}
-nav a{color:white;text-decoration:none;white-space:nowrap;font-size:14px}
-main{max-width:1100px;margin:auto;padding:14px}
-.hero{background:#232f3e;color:white;padding:28px 18px;border-radius:8px;margin-bottom:18px}
-.hero h1{font-size:25px;margin-bottom:8px}
-h2{font-size:19px;margin:18px 0 12px}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product{background:white;border-radius:8px;padding:12px;box-shadow:0 1px 4px #0001}
-.product .pic{height:115px;background:#edf0f3;border-radius:6px;display:grid;place-items:center;font-size:48px}
-.product h3{font-size:15px;margin:10px 0}
-.price{font-weight:bold;color:#b12704;margin:8px 0}
-button{border:0;border-radius:5px;padding:10px 13px;background:#ffd814;cursor:pointer;font-weight:bold}
-.full{width:100%;margin-top:8px}
-.panel{background:white;padding:16px;border-radius:8px;margin:16px 0}
-input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #bbb;border-radius:5px}
-.small{font-size:13px;color:#555;margin:8px 0}
-.hidden{display:none}
-footer{text-align:center;padding:25px;background:#232f3e;color:white;margin-top:25px}
-@media(min-width:650px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body{font-family:Arial,sans-serif;background:#f3f4f6;color:#17212b;font-size:13px}
+header{background:#131921;color:white;padding:15px;position:sticky;top:0;z-index:10}
+nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:bold;white-space:nowrap}
+.gold{color:#f5b942}
+.search{display:flex;flex:1;min-width:150px}
+.search input{width:100%;padding:12px;margin:0;border:0}
+.search button{background:#f5b942;border:0;padding:12px}
+nav a{color:white;text-decoration:none;font-size:14px}
+main{max-width:1200px;margin:auto;padding:16px}
+.hero{background:#182838;color:white;padding:45px 20px;text-align:center;border-radius:5px;margin:15px 0}
+.hero h1{font-size:28px;margin-bottom:12px}
+.hero p{font-size:16px;margin-bottom:20px}
+.btn{background:#f5b942;color:#111;border:0;padding:13px 18px;font-weight:bold;border-radius:5px;cursor:pointer}
+.darkbtn{background:#23303e;color:white}
+.danger{background:#c0392b;color:white}
+button:disabled{opacity:.5}
+section{margin:35px 0}
+.section-label{color:#c39b42;letter-spacing:2px;margin-bottom:12px}
+h2{font-size:23px;margin-bottom:20px}
+.panel{background:white;border:1px solid #ddd;border-radius:9px;padding:22px;margin-bottom:20px}
+.panel h3{font-size:19px;margin-bottom:17px}
+input,select,textarea{width:100%;padding:14px;margin:0 0 14px;border:1px solid #ddd;border-radius:7px;font-size:15px;background:white}
+textarea{min-height:90px}
+.full{width:100%;margin:5px 0}
+.message{margin-top:12px;color:#a52a2a;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.success{color:green}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.product{background:white;border:1px solid #ddd;border-radius:8px;padding:14px}
+.pic{font-size:55px;text-align:center;padding:20px;background:#f5f5f5;margin-bottom:12px}
+.product h3{font-size:15px;margin-bottom:10px}
+.price{font-size:17px;font-weight:bold;margin:10px 0;color:#b47b00}
+.product button{width:100%}
+.hidden{display:none!important}
+.item{border-bottom:1px solid #ddd;padding:14px 0;line-height:2;overflow-wrap:anywhere}
+.item button{margin:5px;padding:7px}
+.admin-box{border:2px solid #c39b42}
+.admin-title{background:#131921;color:white;padding:17px;border-radius:6px;margin-bottom:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:#f3f4f6;padding:17px;text-align:center;border-radius:7px}
+.stat strong{display:block;font-size:23px;margin-top:8px}
+.order-card{border:1px solid #ddd;border-radius:8px;padding:15px;margin:12px 0;background:#fff}
+.order-card p{margin:8px 0;overflow-wrap:anywhere}
+.status{font-weight:bold;color:#a16e00}
+.admin-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.admin-actions button{margin:4px}
+.account-details{background:#f8f8f8;padding:14px;border-radius:7px;margin:12px 0;line-height:2;overflow-wrap:anywhere}
+footer{background:#131921;color:white;text-align:center;padding:25px;margin-top:35px}
+@media(max-width:700px){
+.grid{grid-template-columns:repeat(2,1fr)}
+nav{gap:10px}
+.logo{font-size:19px}
+.hero h1{font-size:23px}
+main{padding:12px}
+.panel{padding:17px}
+.stats{grid-template-columns:repeat(3,1fr)}
+.stat{padding:10px 5px}
+.stat strong{font-size:18px}
+}
 </style>
 </head>
-<body>
 
+<body>
 <header>
- <div class="top">
-  <div class="logo">SAALIM ★ STAR</div>
-  <div id="cartCount">🛒 Cart (0)</div>
- </div>
- <input id="search" placeholder="Search products..." oninput="renderProducts()">
+<nav>
+<div class="logo">SAALIM <span class="gold">★</span> STAR</div>
+<div class="search">
+<input id="search" placeholder="Search products">
+<button onclick="searchProducts()">⌕</button>
+</div>
+<a href="#account">Account</a>
+<a href="#products">Shop</a>
+<a href="#seller">Sell</a>
+<a href="#cart">Cart (<span id="cartCount">0</span>)</a>
+<a href="#orders">Orders</a>
+</nav>
 </header>
 
-<nav>
- <a href="#home">Home</a>
- <a href="#products">Shop</a>
- <a href="#account">Account</a>
- <a href="#cart">My Cart</a>
- <a href="#contact">Contact</a>
-</nav>
-
 <main>
-<section class="hero" id="home">
- <h1>WELCOME TO SAALIM STAR</h1>
- <p>Everything you need, all in one place.</p>
-</section>
 
-<section id="account" class="panel">
- <h2>My Account</h2>
+<div class="hero">
+<h1>WELCOME TO SAALIM STAR</h1>
+<p>Everything You Love. All In One Place.</p>
+<button class="btn" onclick="goTo('products')">SHOP NOW →</button>
+</div>
 
- <div id="loggedOut">
-  <label>Choose account method</label>
-  <select id="method" onchange="changeMethod()">
-   <option value="email">Email and Password</option>
-   <option value="phone">Phone Number (SMS)</option>
-  </select>
+<section id="account">
+<div class="section-label">YOUR SAALIM STAR ACCOUNT</div>
+<h2>My Account</h2>
+<div class="panel" id="loggedOut">
+<h3>Create Account / Login</h3>
+<input id="auth-name" placeholder="Full name">
+<input id="auth-email" type="email" placeholder="Email address">
+<input id="auth-phone" type="tel" placeholder="Phone number">
+<input id="auth-password" type="password" placeholder="Password">
+<input id="auth-confirm" type="password" placeholder="Confirm password">
+<button class="btn full" id="signup-btn" onclick="signup()">CREATE ACCOUNT</button>
+<button class="btn darkbtn full" id="login-btn" onclick="login()">LOGIN WITH EMAIL</button>
+<div id="auth-message" class="message"></div>
+</div>
 
-  <label>Account action</label>
-  <select id="action" onchange="changeAction()">
-   <option value="signup">Create Account</option>
-   <option value="login">Login</option>
-  </select>
-
-  <div id="nameBox">
-   <label>Your Name</label>
-   <input id="fullName" placeholder="Enter your name">
-  </div>
-
-  <div id="emailBox">
-   <label>Email Address</label>
-   <input id="email" type="email" placeholder="Enter your email">
-   <label>Password</label>
-   <input id="password" type="password" placeholder="At least 6 characters">
-  </div>
-
-  <div id="phoneBox" class="hidden">
-   <label>Phone Number (include country code)</label>
-   <input id="phone" type="tel" placeholder="+2519XXXXXXXX">
-   <div id="recaptcha-container"></div>
-   <button class="full" onclick="sendCode()">Send SMS Code</button>
-   <div id="codeBox" class="hidden">
-    <label>SMS Verification Code</label>
-    <input id="smsCode" inputmode="numeric" placeholder="Enter SMS code">
-    <button class="full" onclick="verifyCode()">Verify and Continue</button>
-   </div>
-  </div>
-
-  <button id="emailButton" class="full" onclick="emailAction()">Continue</button>
-  <p id="authMessage" class="small"></p>
- </div>
-
- <div id="loggedIn" class="hidden">
-  <p id="welcome"></p>
-  <button class="full" onclick="logout()">Logout</button>
- </div>
+<div class="panel hidden" id="loggedIn">
+<h3>Welcome to SAALIM STAR!</h3>
+<div id="user-details"></div>
+<button class="btn full" onclick="logout()">LOG OUT</button>
+</div>
 </section>
 
 <section id="products">
- <h2>Our Products</h2>
- <div class="products" id="productList"></div>
+<div class="section-label">DISCOVER OUR COLLECTION</div>
+<h2>Our Products</h2>
+<div class="grid" id="productGrid"></div>
+<div id="productMessage" class="message"></div>
 </section>
 
-<section id="cart" class="panel">
- <h2>My Cart</h2>
- <div id="cartItems">Your cart is empty.</div>
- <h3 id="total" style="margin-top:12px">Total: 0 ETB</h3>
- <button class="full" onclick="checkout()">Continue to Checkout</button>
+<section id="cart">
+<div class="section-label">YOUR SHOPPING</div>
+<h2>My Cart</h2>
+<div class="panel">
+<div id="cartItems">Your cart is empty.</div>
+<h3 id="total">Total: $0</h3>
+<button class="btn full" id="checkout-btn" onclick="checkout()">PLACE ORDER</button>
+</div>
 </section>
 
-<section id="contact" class="panel">
- <h2>Contact Us</h2>
- <p class="small">Welcome to SAALIM STAR. Thank you for shopping with us.</p>
+<section id="payment">
+<div class="section-label">SECURE PAYMENT</div>
+<h2>Payment Methods</h2>
+<div class="panel">
+<h3>Choose Your Payment Method</h3>
+<select id="paymentMethod" onchange="showPaymentDetails()">
+<option value="">Select Payment Method</option>
+<option value="Telebirr">Telebirr</option>
+<option value="CBE">Commercial Bank of Ethiopia</option>
+<option value="Abyssinia">Bank of Abyssinia</option>
+<option value="Enat">Enat Bank</option>
+</select>
+<div id="paymentDetails"></div>
+<input id="paymentOrderId" placeholder="Order ID">
+<input id="transactionReference" placeholder="Transaction Reference Number">
+<button class="btn full" id="payment-btn" onclick="submitPayment()">SUBMIT PAYMENT</button>
+<div id="paymentMessage" class="message"></div>
+</div>
 </section>
+
+<section id="orders">
+<div class="section-label">YOUR PURCHASES</div>
+<h2>My Orders</h2>
+<div class="panel" id="orderHistory">Please login to view your orders.</div>
+</section>
+
+<section id="profile">
+<div class="section-label">CUSTOMER INFORMATION</div>
+<h2>My Profile</h2>
+<div class="panel">
+<input id="profileName" placeholder="Full name">
+<input id="profilePhone" placeholder="Phone number">
+<button class="btn full" onclick="saveProfile()">SAVE PROFILE</button>
+<div id="profileMessage" class="message"></div>
+</div>
+</section>
+
+<!-- SELLER DASHBOARD -->
+
+<section id="seller">
+<div class="section-label">SELL WITH SAALIM STAR</div>
+<h2>Seller Dashboard</h2>
+
+<div class="panel" id="sellerApply">
+<h3>Become a Seller</h3>
+<p>Apply to become a seller. Administrator approval is required before selling products.</p>
+<input id="sellerName" placeholder="Business / Seller Name">
+<input id="sellerPhone" placeholder="Business Phone Number">
+<textarea id="sellerDescription" placeholder="Describe your business"></textarea>
+<button class="btn full" onclick="applySeller()">SUBMIT SELLER APPLICATION</button>
+<div id="sellerApplyMessage" class="message"></div>
+</div>
+
+<div class="panel hidden" id="sellerStatus">
+<h3>Your Seller Application</h3>
+<div id="sellerStatusText"></div>
+</div>
+
+<div class="panel hidden" id="sellerTools">
+<h3>Add New Product</h3>
+<p>Only approved sellers can publish products.</p>
+<input id="newProductName" placeholder="Product Name">
+<input id="newProductPrice" type="number" min="0.01" step="0.01" placeholder="Product Price (USD)">
+<select id="newProductIcon">
+<option value="📦">General Product</option>
+<option value="⌚">Watch</option>
+<option value="🎧">Headphones</option>
+<option value="👟">Shoes</option>
+<option value="📷">Camera</option>
+<option value="👜">Bag</option>
+<option value="📱">Phone</option>
+</select>
+<textarea id="newProductDescription" placeholder="Product Description"></textarea>
+<button class="btn full" id="addProductButton" onclick="addSellerProduct()">ADD PRODUCT</button>
+<div id="sellerProductMessage" class="message"></div>
+</div>
+
+<div class="panel hidden" id="sellerProducts">
+<h3>My Products</h3>
+<div id="mySellerProducts"></div>
+</div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+
+<section id="adminDashboard" class="hidden">
+<div class="section-label">SAALIM STAR MANAGEMENT</div>
+<h2>Admin Dashboard</h2>
+
+<div class="panel admin-box">
+<div class="admin-title">
+<h2>SAALIM <span class="gold">★</span> STAR ADMIN</h2>
+<p>Welcome, Administrator</p>
+<p id="adminEmail"></p>
+</div>
+
+<div class="stats">
+<div class="stat">Total Orders<strong id="totalOrders">0</strong></div>
+<div class="stat">Pending<strong id="pendingOrders">0</strong></div>
+<div class="stat">Completed<strong id="completedOrders">0</strong></div>
+</div>
+
+<h3>Customer Orders</h3>
+<button class="btn full" onclick="loadAdminOrders()">REFRESH ORDERS</button>
+<div id="adminMessage" class="message"></div>
+<div id="adminOrders"></div>
+
+<hr style="margin:25px 0">
+
+<h3>Customer Payments</h3>
+<button class="btn darkbtn full" onclick="loadAdminPayments()">REFRESH PAYMENTS</button>
+<div id="adminPaymentMessage" class="message"></div>
+<div id="adminPayments"></div>
+
+<hr style="margin:25px 0">
+
+<h3>Seller Applications</h3>
+<button class="btn full" onclick="loadAdminSellers()">REFRESH SELLERS</button>
+<div id="adminSellerMessage" class="message"></div>
+<div id="adminSellers"></div>
+
+<hr style="margin:25px 0">
+
+<h3>All Seller Products</h3>
+<button class="btn darkbtn full" onclick="loadAdminProducts()">REFRESH PRODUCTS</button>
+<div id="adminProducts"></div>
+</div>
+</section>
+
 </main>
 
-<footer>© 2026 SAALIM STAR. All rights reserved.</footer>
+<footer>
+<h3>SAALIM <span class="gold">★</span> STAR</h3>
+<p>Everything You Love. All In One Place.</p>
+<p>© 2026 SAALIM STAR. All Rights Reserved.</p>
+</footer>
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
+
+// FIREBASE CONFIGURATION
+
 const firebaseConfig = {
- apiKey: "AIzaSyCgmy3YtsaYJuxu9GwJQyq1TrLw0Y7K6XA",
- authDomain: "saalim-star.firebaseapp.com",
- projectId: "saalim-star",
- storageBucket: "saalim-star.firebasestorage.app",
- messagingSenderId: "58901356731",
- appId: "1:58901356731:web:553c3aa722fae1e8e4899e",
- measurementId: "G-2NYPKNXVTF"
+apiKey:"AIzaSyCgmy3YtsaYjuxu9GwJQyq1TrLw0Y7K6XA",
+authDomain:"saalim-star.firebaseapp.com",
+projectId:"saalim-star",
+storageBucket:"saalim-star.firebasestorage.app",
+messagingSenderId:"58901356731",
+appId:"1:58901356731:web:553c3aa722fae1e8e4899e",
+measurementId:"G-2NYPKNXVTF"
 };
 
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
+const ADMIN_UID = "aqA98SzBl3af1tknr40VCKp2mej2";
 
-const products = [
- {id:1,name:"Smart Phone",price:12000,icon:"📱"},
- {id:2,name:"Headphones",price:1500,icon:"🎧"},
- {id:3,name:"Laptop",price:45000,icon:"💻"},
- {id:4,name:"Smart Watch",price:2500,icon:"⌚"},
- {id:5,name:"Shoes",price:1800,icon:"👟"},
- {id:6,name:"Backpack",price:1200,icon:"🎒"}
+// ENTER YOUR PAYMENT DETAILS PRIVATELY HERE.
+// Do not publish real account details in public code.
+
+const PAYMENT_ACCOUNTS = {
+Telebirr:{name:"GADISA AHMED ABDELA",number:"0921783340"},
+CBE:{name:"GADISA AHMED ABDELLA",number:"1000519881954"},
+Abyssinia:{name:"SALIM AHMED ABDLEA",number:"198092298"},
+Enat:{name:"SALIM AHMED ABDELA",number:"A671189384901001"}
+};
+
+let auth=null;
+let db=null;
+let firebaseReady=false;
+let products=[];
+let cart=[];
+
+const defaultProducts=[
+{id:"default1",name:"Smart Watch",price:25,icon:"⌚",description:"Smart Watch"},
+{id:"default2",name:"Premium Headphones",price:30,icon:"🎧",description:"Premium Headphones"},
+{id:"default3",name:"Sport Shoes",price:40,icon:"👟",description:"Sport Shoes"},
+{id:"default4",name:"Digital Camera",price:50,icon:"📷",description:"Digital Camera"},
+{id:"default5",name:"Luxury Handbag",price:35,icon:"👜",description:"Luxury Handbag"},
+{id:"default6",name:"Classic Watch",price:45,icon:"⌚",description:"Classic Watch"}
 ];
 
-let cart = JSON.parse(localStorage.getItem("saalimCart") || "[]");
-let confirmationResult = null;
-let recaptchaVerifier = null;
-
-function showMessage(message){
- document.getElementById("authMessage").textContent = message;
+try{
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+auth=firebase.auth();
+db=firebase.firestore();
+firebaseReady=true;
+}catch(e){
+console.error(e);
 }
 
-function changeMethod(){
- const method=document.getElementById("method").value;
- document.getElementById("emailBox").classList.toggle("hidden",method!=="email");
- document.getElementById("phoneBox").classList.toggle("hidden",method!=="phone");
- document.getElementById("emailButton").classList.toggle("hidden",method!=="email");
- document.getElementById("codeBox").classList.add("hidden");
- showMessage("");
+// HELPERS
+
+function el(id){return document.getElementById(id)}
+
+function goTo(id){
+el(id).scrollIntoView({behavior:"smooth"});
 }
 
-function changeAction(){
- const signup=document.getElementById("action").value==="signup";
- document.getElementById("nameBox").classList.toggle("hidden",!signup);
- showMessage("");
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
 
-async function emailAction(){
- const action=document.getElementById("action").value;
- const name=document.getElementById("fullName").value.trim();
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
-
- if(!email || !password){showMessage("Please enter email and password.");return}
- if(password.length<6){showMessage("Password must be at least 6 characters.");return}
- if(action==="signup" && !name){showMessage("Please enter your name.");return}
-
- showMessage("Please wait...");
-
- try{
-  let result;
-  if(action==="signup"){
-   result=await auth.createUserWithEmailAndPassword(email,password);
-   await db.collection("users").doc(result.user.uid).set({
-    name:name,email:email,createdAt:firebase.firestore.FieldValue.serverTimestamp()
-   });
-  }else{
-   result=await auth.signInWithEmailAndPassword(email,password);
-  }
-  showMessage("Success!");
- }catch(error){
-  showMessage(error.message);
- }
+function message(id,text,success=false){
+el(id).textContent=text;
+el(id).className=success?"message success":"message";
 }
 
-async function sendCode(){
- const phone=document.getElementById("phone").value.trim();
- if(!phone.startsWith("+") || phone.length<10){
-  showMessage("Enter your phone number with country code, e.g. +2519XXXXXXXX");
-  return;
- }
-
- try{
-  showMessage("Preparing SMS verification...");
-  if(!recaptchaVerifier){
-   recaptchaVerifier=new firebase.auth.RecaptchaVerifier("recaptcha-container",{
-    size:"normal",
-    callback:function(){}
-   });
-   await recaptchaVerifier.render();
-  }
-  confirmationResult=await auth.signInWithPhoneNumber(phone,recaptchaVerifier);
-  document.getElementById("codeBox").classList.remove("hidden");
-  showMessage("SMS code sent. Check your phone.");
- }catch(error){
-  showMessage(error.message);
-  if(recaptchaVerifier){
-   recaptchaVerifier.clear();
-   recaptchaVerifier=null;
-  }
- }
+function isAdmin(){
+return auth?.currentUser?.uid===ADMIN_UID;
 }
 
-async function verifyCode(){
- const code=document.getElementById("smsCode").value.trim();
- if(!confirmationResult || !code){showMessage("Enter the SMS code first.");return}
+// CART
 
- try{
-  const result=await confirmationResult.confirm(code);
-  const user=result.user;
-  const ref=db.collection("users").doc(user.uid);
-  const doc=await ref.get();
-  const action=document.getElementById("action").value;
-
-  if(action==="signup"){
-   if(doc.exists){
-    showMessage("This phone account already exists. Choose Login.");
-    await auth.signOut();
-    return;
-   }
-   const name=document.getElementById("fullName").value.trim();
-   if(!name){
-    showMessage("Enter your name before creating an account.");
-    await auth.signOut();
-    return;
-   }
-   await ref.set({
-    name:name,phone:user.phoneNumber,
-    createdAt:firebase.firestore.FieldValue.serverTimestamp()
-   });
-  }else if(!doc.exists){
-   showMessage("No account profile found. Please choose Create Account.");
-   await auth.signOut();
-   return;
-  }
-  showMessage("Phone verification successful!");
- }catch(error){
-  showMessage(error.message);
- }
-}
-
-function logout(){auth.signOut()}
-
-auth.onAuthStateChanged(async user=>{
- document.getElementById("loggedOut").classList.toggle("hidden",!!user);
- document.getElementById("loggedIn").classList.toggle("hidden",!user);
- if(user){
-  let name=user.displayName || user.email || user.phoneNumber || "Customer";
-  try{
-   const doc=await db.collection("users").doc(user.uid).get();
-   if(doc.exists && doc.data().name) name=doc.data().name;
-  }catch(e){}
-  document.getElementById("welcome").textContent="Welcome, "+name+"!";
- }
-});
-
-function renderProducts(){
- const query=document.getElementById("search").value.toLowerCase();
- const list=document.getElementById("productList");
- list.innerHTML="";
- products.filter(p=>p.name.toLowerCase().includes(query)).forEach(p=>{
-  const div=document.createElement("div");
-  div.className="product";
-  div.innerHTML=`<div class="pic">${p.icon}</div>
-   <h3>${p.name}</h3>
-   <div class="price">${p.price.toLocaleString()} ETB</div>
-   <button class="full" onclick="addToCart(${p.id})">Add to Cart</button>`;
-  list.appendChild(div);
- });
-}
-
-function addToCart(id){
- const item=products.find(p=>p.id===id);
- const existing=cart.find(p=>p.id===id);
- if(existing) existing.qty++;
- else cart.push({...item,qty:1});
- saveCart();
-}
+try{
+cart=JSON.parse(localStorage.getItem("saalim_star_cart")||"[]");
+if(!Array.isArray(cart))cart=[];
+}catch(e){cart=[]}
 
 function saveCart(){
- localStorage.setItem("saalimCart",JSON.stringify(cart));
- renderCart();
+localStorage.setItem("saalim_star_cart",JSON.stringify(cart));
+renderCart();
 }
 
 function renderCart(){
- const box=document.getElementById("cartItems");
- let total=0;
- document.getElementById("cartCount").textContent="🛒 Cart ("+cart.reduce((s,p)=>s+p.qty,0)+")";
- if(!cart.length){box.textContent="Your cart is empty.";document.getElementById("total").textContent="Total: 0 ETB";return}
- box.innerHTML="";
- cart.forEach(item=>{
-  total+=item.price*item.qty;
-  const row=document.createElement("p");
-  row.style.margin="10px 0";
-  row.textContent=item.icon+" "+item.name+" × "+item.qty+" — "+(item.price*item.qty).toLocaleString()+" ETB";
-  const remove=document.createElement("button");
-  remove.textContent="Remove";
-  remove.style.marginLeft="8px";
-  remove.onclick=()=>{cart=cart.filter(p=>p.id!==item.id);saveCart()};
-  row.appendChild(remove);
-  box.appendChild(row);
- });
- document.getElementById("total").textContent="Total: "+total.toLocaleString()+" ETB";
+el("cartCount").textContent=cart.length;
+
+if(!cart.length){
+el("cartItems").textContent="Your cart is empty.";
+}else{
+el("cartItems").innerHTML=cart.map((p,i)=>`
+<div class="item">
+${escapeHTML(p.name)} - $${Number(p.price)}
+<button onclick="removeItem(${i})">Remove</button>
+</div>`).join("");
 }
 
-function checkout(){
- if(!auth.currentUser){
-  alert("Please login or create an account first.");
-  location.hash="account";
-  return;
- }
- alert("Your cart is ready. Contact SAALIM STAR to complete your order.");
+el("total").textContent="Total: $"+
+cart.reduce((s,p)=>s+Number(p.price),0);
 }
 
+function removeItem(i){
+cart.splice(i,1);
+saveCart();
+}
+
+function addToCart(id){
+const p=products.find(x=>x.id===id);
+if(!p)return;
+cart.push({id:p.id,name:p.name,price:Number(p.price)});
+saveCart();
+}
+
+// PRODUCTS
+
+async function loadProducts(){
+try{
+const result=await db.collection("products").get();
+const sellerProducts=[];
+
+result.forEach(doc=>{
+const p=doc.data();
+if(p.active!==false){
+sellerProducts.push({
+id:doc.id,
+name:p.name,
+price:Number(p.price),
+icon:p.icon||"📦",
+description:p.description||""
+});
+}
+});
+
+products=[...defaultProducts,...sellerProducts];
 renderProducts();
+}catch(e){
+products=[...defaultProducts];
+renderProducts();
+message("productMessage","Could not load seller products: "+e.message);
+}
+}
+
+function renderProducts(list=products){
+const grid=el("productGrid");
+grid.innerHTML="";
+
+list.forEach(p=>{
+const div=document.createElement("div");
+div.className="product";
+div.innerHTML=`
+<div class="pic">${escapeHTML(p.icon)}</div>
+<h3>${escapeHTML(p.name)}</h3>
+<p>${escapeHTML(p.description)}</p>
+<div class="price">$${Number(p.price).toFixed(2)}</div>
+<button class="btn">ADD TO CART</button>
+`;
+div.querySelector("button").onclick=()=>addToCart(p.id);
+grid.appendChild(div);
+});
+}
+
+function searchProducts(){
+const q=el("search").value.toLowerCase();
+renderProducts(products.filter(p=>
+p.name.toLowerCase().includes(q)||
+(p.description||"").toLowerCase().includes(q)
+));
+}
+
+// ACCOUNT
+
+async function signup(){
+const name=el("auth-name").value.trim();
+const email=el("auth-email").value.trim();
+const phone=el("auth-phone").value.trim();
+const password=el("auth-password").value;
+const confirm=el("auth-confirm").value;
+
+if(!name||!email||!phone||!password||!confirm){
+message("auth-message","Please complete all fields.");
+return;
+}
+if(password!==confirm){
+message("auth-message","Passwords do not match.");
+return;
+}
+if(password.length<6){
+message("auth-message","Password must contain at least 6 characters.");
+return;
+}
+
+const btn=el("signup-btn");
+btn.disabled=true;
+btn.textContent="CREATING ACCOUNT...";
+
+let createdUser=null;
+
+try{
+const result=await auth.createUserWithEmailAndPassword(email,password);
+createdUser=result.user;
+await createdUser.updateProfile({displayName:name});
+
+await db.collection("users").doc(createdUser.uid).set({
+uid:createdUser.uid,
+name,email,phone,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+
+message("auth-message","Account created successfully!",true);
+}catch(e){
+message("auth-message","Signup error: "+e.code+" - "+e.message);
+}finally{
+btn.disabled=false;
+btn.textContent="CREATE ACCOUNT";
+}
+}
+
+async function login(){
+const email=el("auth-email").value.trim();
+const password=el("auth-password").value;
+
+if(!email||!password){
+message("auth-message","Enter your email and password.");
+return;
+}
+
+const btn=el("login-btn");
+btn.disabled=true;
+btn.textContent="LOGGING IN...";
+
+try{
+await auth.signInWithEmailAndPassword(email,password);
+message("auth-message","Login successful!",true);
+}catch(e){
+message("auth-message","Login error: "+e.code+" - "+e.message);
+}finally{
+btn.disabled=false;
+btn.textContent="LOGIN WITH EMAIL";
+}
+}
+
+async function logout(){
+await auth.signOut();
+goTo("account");
+}
+
+// PROFILE
+
+async function saveProfile(){
+const user=auth.currentUser;
+if(!user)return message("profileMessage","Please login first.");
+
+const name=el("profileName").value.trim();
+const phone=el("profilePhone").value.trim();
+
+if(!name||!phone)return message("profileMessage","Complete all fields.");
+
+try{
+await db.collection("users").doc(user.uid).set({
+uid:user.uid,name,phone,email:user.email,
+updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+},{merge:true});
+
+await user.updateProfile({displayName:name});
+message("profileMessage","Profile saved successfully!",true);
+}catch(e){
+message("profileMessage","Profile error: "+e.message);
+}
+}
+
+// SELLER APPLICATION
+
+async function applySeller(){
+const user=auth.currentUser;
+
+if(!user){
+message("sellerApplyMessage","Please login first.");
+goTo("account");
+return;
+}
+
+const name=el("sellerName").value.trim();
+const phone=el("sellerPhone").value.trim();
+const description=el("sellerDescription").value.trim();
+
+if(!name||!phone||!description){
+message("sellerApplyMessage","Complete all seller application fields.");
+return;
+}
+
+try{
+const ref=db.collection("sellers").doc(user.uid);
+const old=await ref.get();
+
+if(old.exists&&old.data().status==="approved"){
+message("sellerApplyMessage","You are already an approved seller.");
+return;
+}
+
+if(old.exists&&old.data().status==="pending"){
+message("sellerApplyMessage","Your application is already waiting for admin approval.");
+return;
+}
+
+await ref.set({
+uid:user.uid,
+email:user.email,
+name,phone,description,
+status:"pending",
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+
+message("sellerApplyMessage","Application submitted. Wait for administrator approval.",true);
+await loadSellerStatus();
+
+}catch(e){
+message("sellerApplyMessage","Application error: "+e.code+" - "+e.message);
+}
+}
+
+// SELLER STATUS
+
+async function loadSellerStatus(){
+const user=auth.currentUser;
+if(!user)return;
+
+try{
+const doc=await db.collection("sellers").doc(user.uid).get();
+
+el("sellerApply").classList.toggle("hidden",doc.exists&&doc.data().status==="approved");
+el("sellerStatus").classList.toggle("hidden",!doc.exists);
+el("sellerTools").classList.add("hidden");
+el("sellerProducts").classList.add("hidden");
+
+if(!doc.exists)return;
+
+const s=doc.data();
+
+el("sellerStatusText").innerHTML=`
+<p><b>Business:</b> ${escapeHTML(s.name)}</p>
+<p><b>Status:</b> ${escapeHTML(s.status)}</p>
+`;
+
+if(s.status==="approved"){
+el("sellerApply").classList.add("hidden");
+el("sellerTools").classList.remove("hidden");
+el("sellerProducts").classList.remove("hidden");
+await loadMySellerProducts();
+}else if(s.status==="rejected"){
+el("sellerStatusText").innerHTML+=
+"<p>Your application was rejected. Contact administrator for details.</p>";
+el("sellerApply").classList.remove("hidden");
+}
+}catch(e){
+message("sellerApplyMessage","Seller status error: "+e.message);
+}
+}
+
+// ADD SELLER PRODUCT
+
+async function addSellerProduct(){
+const user=auth.currentUser;
+if(!user)return;
+
+const name=el("newProductName").value.trim();
+const price=Number(el("newProductPrice").value);
+const icon=el("newProductIcon").value;
+const description=el("newProductDescription").value.trim();
+
+if(!name||!description||!Number.isFinite(price)||price<=0){
+message("sellerProductMessage","Enter a valid name, description and price.");
+return;
+}
+
+const btn=el("addProductButton");
+btn.disabled=true;
+
+try{
+const seller=await db.collection("sellers").doc(user.uid).get();
+
+if(!seller.exists||seller.data().status!=="approved"){
+throw new Error("Only approved sellers can add products.");
+}
+
+await db.collection("products").add({
+sellerId:user.uid,
+sellerName:seller.data().name,
+name,price,icon,description,
+active:true,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+
+el("newProductName").value="";
+el("newProductPrice").value="";
+el("newProductDescription").value="";
+
+message("sellerProductMessage","Product added successfully!",true);
+
+await loadProducts();
+await loadMySellerProducts();
+
+}catch(e){
+message("sellerProductMessage","Product error: "+e.message);
+}finally{
+btn.disabled=false;
+}
+}
+
+// SELLER'S OWN PRODUCTS
+
+async function loadMySellerProducts(){
+const user=auth.currentUser;
+if(!user)return;
+
+const box=el("mySellerProducts");
+box.textContent="Loading products...";
+
+try{
+const result=await db.collection("products")
+.where("sellerId","==",user.uid).get();
+
+if(result.empty){
+box.textContent="You have not added products yet.";
+return;
+}
+
+box.innerHTML="";
+
+result.forEach(doc=>{
+const p=doc.data();
+const div=document.createElement("div");
+div.className="item";
+div.textContent=p.name+" - $"+p.price;
+
+const remove=document.createElement("button");
+remove.className="danger";
+remove.textContent="DELETE";
+remove.onclick=()=>deleteSellerProduct(doc.id);
+
+div.appendChild(remove);
+box.appendChild(div);
+});
+}catch(e){
+box.textContent="Product loading error: "+e.message;
+}
+}
+
+async function deleteSellerProduct(id){
+if(!confirm("Delete this product?"))return;
+
+try{
+const ref=db.collection("products").doc(id);
+const doc=await ref.get();
+
+if(!doc.exists||doc.data().sellerId!==auth.currentUser.uid){
+throw new Error("You cannot delete this product.");
+}
+
+await ref.delete();
+await loadProducts();
+await loadMySellerProducts();
+}catch(e){
+alert(e.message);
+}
+}
+
+// AUTH STATE
+
+auth.onAuthStateChanged(async user=>{
+el("loggedOut").classList.toggle("hidden",!!user);
+el("loggedIn").classList.toggle("hidden",!user);
+el("adminDashboard").classList.toggle("hidden",!user||user.uid!==ADMIN_UID);
+
+if(!user){
+el("orderHistory").textContent="Please login to view your orders.";
+el("sellerApply").classList.remove("hidden");
+el("sellerStatus").classList.add("hidden");
+el("sellerTools").classList.add("hidden");
+el("sellerProducts").classList.add("hidden");
+return;
+}
+
+try{
+const doc=await db.collection("users").doc(user.uid).get();
+const data=doc.exists?doc.data():{};
+
+el("user-details").innerHTML=`
+<div class="account-details">
+<p><b>Name:</b> ${escapeHTML(data.name||user.displayName||"Customer")}</p>
+<p><b>Email:</b> ${escapeHTML(user.email)}</p>
+<p><b>Phone:</b> ${escapeHTML(data.phone||"Not provided")}</p>
+</div>`;
+
+el("profileName").value=data.name||user.displayName||"";
+el("profilePhone").value=data.phone||"";
+}catch(e){
+el("user-details").textContent="Profile error: "+e.message;
+}
+
+await loadOrders();
+await loadSellerStatus();
+
+if(user.uid===ADMIN_UID){
+el("adminEmail").textContent=user.email||"";
+await loadAdminOrders();
+await loadAdminPayments();
+await loadAdminSellers();
+await loadAdminProducts();
+}
+});
+
+// CHECKOUT
+
+async function checkout(){
+const user=auth.currentUser;
+
+if(!user){
+alert("Please login before placing an order.");
+goTo("account");
+return;
+}
+if(!cart.length){
+alert("Your cart is empty.");
+return;
+}
+
+const btn=el("checkout-btn");
+btn.disabled=true;
+btn.textContent="PLACING ORDER...";
+
+try{
+const items=cart.map(p=>({
+productId:p.id,
+name:p.name,
+price:Number(p.price)
+}));
+
+const total=items.reduce((s,p)=>s+p.price,0);
+
+const order=await db.collection("orders").add({
+uid:user.uid,
+email:user.email||"",
+items,total,
+status:"Pending",
+paymentStatus:"Unpaid",
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+
+cart=[];
+saveCart();
+el("paymentOrderId").value=order.id;
+
+alert("Order placed successfully. Please submit payment.");
+await loadOrders();
+goTo("payment");
+
+}catch(e){
+alert("Order error: "+e.code+" - "+e.message);
+}finally{
+btn.disabled=false;
+btn.textContent="PLACE ORDER";
+}
+}
+
+// PAYMENT
+
+function showPaymentDetails(){
+const method=el("paymentMethod").value;
+if(!method){
+el("paymentDetails").innerHTML="";
+return;
+}
+
+const a=PAYMENT_ACCOUNTS[method];
+
+el("paymentDetails").innerHTML=`
+<div class="account-details">
+<h3>${escapeHTML(method)}</h3>
+<p><b>Account Name:</b> ${escapeHTML(a.name)}</p>
+<p><b>Account Number:</b> ${escapeHTML(a.number)}</p>
+<p>Transfer the exact order amount to this account.</p>
+<p>Keep your transaction reference number.</p>
+</div>`;
+}
+
+async function submitPayment(){
+const user=auth.currentUser;
+const method=el("paymentMethod").value;
+const orderId=el("paymentOrderId").value.trim();
+const reference=el("transactionReference").value.trim();
+
+if(!user){
+message("paymentMessage","Please login first.");
+goTo("account");
+return;
+}
+if(!method||!orderId||reference.length<4){
+message("paymentMessage","Complete all payment fields.");
+return;
+}
+
+const btn=el("payment-btn");
+btn.disabled=true;
+
+try{
+const orderRef=db.collection("orders").doc(orderId);
+const order=await orderRef.get();
+
+if(!order.exists||order.data().uid!==user.uid){
+throw new Error("Order not found.");
+}
+
+if(order.data().paymentStatus==="Verified"){
+throw new Error("This order is already paid.");
+}
+
+const existing=await db.collection("payments")
+.where("orderId","==",orderId)
+.where("uid","==",user.uid).get();
+
+if(!existing.empty)throw new Error("Payment already submitted.");
+
+await db.collection("payments").add({
+uid:user.uid,
+email:user.email||"",
+orderId,method,reference,
+amount:order.data().total,
+status:"Pending Review",
+submittedAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+
+await orderRef.update({paymentStatus:"Pending Review"});
+
+message("paymentMessage","Payment submitted. Waiting for administrator verification.",true);
+el("transactionReference").value="";
+await loadOrders();
+
+}catch(e){
+message("paymentMessage","Payment error: "+e.message);
+}finally{
+btn.disabled=false;
+}
+}
+
+// CUSTOMER ORDERS
+
+async function loadOrders(){
+const user=auth.currentUser;
+const box=el("orderHistory");
+
+if(!user){
+box.textContent="Please login to view your orders.";
+return;
+}
+
+box.textContent="Loading orders...";
+
+try{
+const result=await db.collection("orders")
+.where("uid","==",user.uid).get();
+
+if(result.empty){
+box.textContent="No orders yet.";
+return;
+}
+
+const orders=[];
+result.forEach(d=>orders.push({id:d.id,data:d.data()}));
+
+orders.sort((a,b)=>
+(b.data.createdAt?.toMillis?.()||0)-
+(a.data.createdAt?.toMillis?.()||0));
+
+box.innerHTML="";
+
+orders.forEach(({id,data:o})=>{
+const div=document.createElement("div");
+div.className="item";
+
+const title=document.createElement("b");
+title.textContent="Order: "+id;
+
+const details=document.createElement("p");
+details.textContent="Total: $"+o.total+" | Status: "+o.status;
+
+const payment=document.createElement("p");
+payment.textContent="Payment: "+o.paymentStatus;
+
+const items=document.createElement("p");
+items.textContent=(o.items||[]).map(p=>p.name+" ($"+p.price+")").join(", ");
+
+div.append(title,details,payment,items);
+
+if(o.paymentStatus!=="Verified"){
+const button=document.createElement("button");
+button.className="btn";
+button.textContent="PAY FOR THIS ORDER";
+button.onclick=()=>{
+el("paymentOrderId").value=id;
+goTo("payment");
+};
+div.appendChild(button);
+}
+box.appendChild(div);
+});
+}catch(e){
+box.textContent="Order history error: "+e.code+" - "+e.message;
+}
+}
+
+// ADMIN ORDERS
+
+async function loadAdminOrders(){
+if(!isAdmin())return;
+
+const box=el("adminOrders");
+box.textContent="Loading orders...";
+
+try{
+const result=await db.collection("orders").get();
+let pending=0,completed=0;
+
+const orders=[];
+result.forEach(d=>{
+const o=d.data();
+orders.push({id:d.id,data:o});
+if(o.status==="Pending")pending++;
+if(o.status==="Completed"||o.status==="Delivered")completed++;
+});
+
+el("totalOrders").textContent=result.size;
+el("pendingOrders").textContent=pending;
+el("completedOrders").textContent=completed;
+
+box.innerHTML="";
+
+orders.forEach(({id,data:o})=>{
+const card=document.createElement("div");
+card.className="order-card";
+
+const p=document.createElement("p");
+p.textContent="Order: "+id+" | Customer: "+o.email+
+" | Total: $"+o.total+" | Payment: "+o.paymentStatus;
+
+const select=document.createElement("select");
+["Pending","Processing","Completed","Delivered","Cancelled"].forEach(s=>{
+const option=document.createElement("option");
+option.value=s;
+option.textContent=s;
+select.appendChild(option);
+});
+select.value=o.status||"Pending";
+
+const update=document.createElement("button");
+update.className="btn";
+update.textContent="UPDATE STATUS";
+update.onclick=async()=>{
+try{
+await db.collection("orders").doc(id).update({status:select.value});
+message("adminMessage","Order status updated successfully!",true);
+await loadAdminOrders();
+}catch(e){message("adminMessage",e.message);}
+};
+
+card.append(p,select,update);
+box.appendChild(card);
+});
+}catch(e){
+box.textContent="Admin error: "+e.message;
+}
+}
+
+// ADMIN PAYMENTS
+
+async function loadAdminPayments(){
+if(!isAdmin())return;
+
+const box=el("adminPayments");
+box.textContent="Loading payments...";
+
+try{
+const result=await db.collection("payments").get();
+box.innerHTML="";
+
+if(result.empty){
+box.textContent="No payment submissions yet.";
+return;
+}
+
+result.forEach(doc=>{
+const p=doc.data();
+const card=document.createElement("div");
+card.className="order-card";
+
+const info=document.createElement("p");
+info.textContent="Customer: "+p.email+
+" | Order: "+p.orderId+
+" | Method: "+p.method+
+" | Amount: $"+p.amount+
+" | Reference: "+p.reference+
+" | Status: "+p.status;
+
+card.appendChild(info);
+
+if(p.status==="Pending Review"){
+const verify=document.createElement("button");
+verify.className="btn";
+verify.textContent="VERIFY PAYMENT";
+verify.onclick=()=>verifyPayment(doc.id,p.orderId);
+
+const reject=document.createElement("button");
+reject.className="btn danger";
+reject.textContent="REJECT PAYMENT";
+reject.onclick=()=>rejectPayment(doc.id,p.orderId);
+
+card.append(verify,reject);
+}
+box.appendChild(card);
+});
+}catch(e){
+box.textContent="Payment loading error: "+e.message;
+}
+}
+
+async function verifyPayment(paymentId,orderId){
+if(!isAdmin())return;
+
+if(!confirm("Have you checked the actual bank or Telebirr transaction?"))return;
+
+try{
+const paymentRef=db.collection("payments").doc(paymentId);
+const orderRef=db.collection("orders").doc(orderId);
+
+await db.runTransaction(async t=>{
+const p=await t.get(paymentRef);
+const o=await t.get(orderRef);
+
+if(!p.exists||!o.exists)throw new Error("Payment or order not found.");
+if(p.data().status!=="Pending Review")throw new Error("Payment is no longer pending.");
+if(p.data().uid!==o.data().uid)throw new Error("Customer mismatch.");
+
+t.update(paymentRef,{
+status:"Verified",
+verifiedAt:firebase.firestore.FieldValue.serverTimestamp(),
+verifiedBy:auth.currentUser.uid
+});
+
+t.update(orderRef,{
+paymentStatus:"Verified",
+status:"Completed"
+});
+});
+
+alert("Payment verified successfully!");
+await loadAdminPayments();
+await loadAdminOrders();
+}catch(e){alert("Verification error: "+e.message);}
+}
+
+async function rejectPayment(paymentId,orderId){
+if(!isAdmin())return;
+if(!confirm("Reject this payment?"))return;
+
+try{
+await db.collection("payments").doc(paymentId).update({
+status:"Rejected",
+rejectedAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+
+await db.collection("orders").doc(orderId).update({
+paymentStatus:"Rejected"
+});
+
+await loadAdminPayments();
+await loadAdminOrders();
+}catch(e){alert(e.message);}
+}
+
+// ADMIN SELLER APPLICATIONS
+
+async function loadAdminSellers(){
+if(!isAdmin())return;
+
+const box=el("adminSellers");
+box.textContent="Loading seller applications...";
+
+try{
+const result=await db.collection("sellers").get();
+box.innerHTML="";
+
+if(result.empty){
+box.textContent="No seller applications.";
+return;
+}
+
+result.forEach(doc=>{
+const s=doc.data();
+const card=document.createElement("div");
+card.className="order-card";
+
+const info=document.createElement("p");
+info.textContent="Business: "+s.name+
+" | Email: "+s.email+
+" | Phone: "+s.phone+
+" | Status: "+s.status+
+" | Description: "+s.description;
+
+card.appendChild(info);
+
+if(s.status==="pending"){
+const approve=document.createElement("button");
+approve.className="btn";
+approve.textContent="APPROVE SELLER";
+approve.onclick=()=>changeSellerStatus(doc.id,"approved");
+
+const reject=document.createElement("button");
+reject.className="btn danger";
+reject.textContent="REJECT";
+reject.onclick=()=>changeSellerStatus(doc.id,"rejected");
+
+card.append(approve,reject);
+}
+
+if(s.status==="approved"){
+const revoke=document.createElement("button");
+revoke.className="btn danger";
+revoke.textContent="REVOKE APPROVAL";
+revoke.onclick=()=>changeSellerStatus(doc.id,"rejected");
+card.appendChild(revoke);
+}
+
+box.appendChild(card);
+});
+}catch(e){
+box.textContent="Seller loading error: "+e.message;
+}
+}
+
+async function changeSellerStatus(uid,status){
+if(!isAdmin())return;
+
+if(!confirm("Change seller status to "+status+"?"))return;
+
+try{
+await db.collection("sellers").doc(uid).update({
+status:status,
+reviewedBy:auth.currentUser.uid,
+reviewedAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+
+message("adminSellerMessage","Seller status updated successfully!",true);
+await loadAdminSellers();
+}catch(e){
+message("adminSellerMessage","Seller approval error: "+e.message);
+}
+}
+
+// ADMIN PRODUCTS
+
+async function loadAdminProducts(){
+if(!isAdmin())return;
+
+const box=el("adminProducts");
+box.textContent="Loading products...";
+
+try{
+const result=await db.collection("products").get();
+box.innerHTML="";
+
+if(result.empty){
+box.textContent="No seller products.";
+return;
+}
+
+result.forEach(doc=>{
+const p=doc.data();
+const card=document.createElement("div");
+card.className="order-card";
+
+const info=document.createElement("p");
+info.textContent=p.name+" | $"+p.price+
+" | Seller: "+p.sellerName+
+" | Active: "+p.active;
+
+const button=document.createElement("button");
+button.className="btn danger";
+button.textContent=p.active===false?"ACTIVATE":"REMOVE FROM SHOP";
+
+button.onclick=async()=>{
+try{
+await db.collection("products").doc(doc.id).update({
+active:p.active===false
+});
+await loadAdminProducts();
+await loadProducts();
+}catch(e){alert(e.message);}
+};
+
+card.append(info,button);
+box.appendChild(card);
+});
+}catch(e){
+box.textContent="Product admin error: "+e.message;
+}
+}
+
+// START
+
 renderCart();
-changeMethod();
-changeAction();
+
+if(firebaseReady){
+loadProducts();
+}else{
+products=[...defaultProducts];
+renderProducts();
+}
+
 </script>
 </body>
 </html>
